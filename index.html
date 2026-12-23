@@ -2,71 +2,79 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>Exploring Lembah Bujang | Discovering the Ancient Civilization of Kedah Tua</title>
   <style>
     :root {
       --bg-dark: #0f1115;
       --bg-card: #171a21;
       --bg-elevated: #1f242e;
-      --border: rgba(212, 175, 55, 0.22);
-      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border: rgba(212, 175, 55, 0.28);
+      --border-subtle: rgba(255, 255, 255, 0.09);
       --gold: #d4af37;
-      --gold-soft: rgba(212, 175, 55, 0.14);
+      --gold-soft: rgba(212, 175, 55, 0.15);
       --emerald: #2dd4bf;
-      --emerald-soft: rgba(45, 212, 191, 0.12);
       --text-main: #f3f4f6;
       --text-muted: #9ca3af;
-      --text-dim: #6b7280;
       --radius: 14px;
-      --transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      --transition: all 0.22s ease;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      height: 100vh;
       display: flex;
       flex-direction: column;
-      overflow: hidden;
-      line-height: 1.55;
+      height: 100vh;
+      height: 100dvh; /* Pastikan footer sentiasa nampak di telefon */
     }
 
-    /* Top Header Bar */
+    /* Header */
     header {
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 24px;
-      background: rgba(15, 17, 21, 0.92);
+      padding: 10px 18px;
+      background: #12151b;
       border-bottom: 1px solid var(--border-subtle);
+      gap: 10px;
       z-index: 20;
-      gap: 12px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 0.9rem;
+      gap: 8px;
+      font-size: 0.88rem;
       font-weight: 600;
-      letter-spacing: 0.02em;
       color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .brand-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--gold);
-      box-shadow: 0 0 10px var(--gold);
+      box-shadow: 0 0 8px var(--gold);
       flex-shrink: 0;
     }
 
@@ -78,22 +86,20 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .btn-pill {
       background: var(--bg-elevated);
       color: var(--text-main);
       border: 1px solid var(--border-subtle);
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 500;
       cursor: pointer;
       transition: var(--transition);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .btn-pill:hover, .btn-pill.active {
@@ -104,41 +110,42 @@
 
     /* Progress Bar */
     .progress-track {
+      flex-shrink: 0;
       width: 100%;
       height: 3px;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.07);
     }
 
     .progress-fill {
       height: 100%;
       background: linear-gradient(90deg, var(--gold), var(--emerald));
       width: 10%;
-      transition: width 0.35s ease;
+      transition: width 0.3s ease;
     }
 
-    /* Main Slide Stage */
+    /* Main Stage */
     main {
       flex: 1;
+      min-height: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px 24px;
+      padding: 14px 16px;
       overflow-y: auto;
-      position: relative;
     }
 
     .slide {
       display: none;
       width: 100%;
-      max-width: 1060px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 36px 42px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      animation: fadeSlide 0.32s ease forwards;
+      max-width: 1020px;
       max-height: 100%;
       overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 28px 32px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+      animation: fadeSlide 0.25s ease forwards;
     }
 
     .slide.active {
@@ -146,29 +153,28 @@
     }
 
     @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     /* Typography */
     .eyebrow {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       color: var(--gold);
       background: var(--gold-soft);
-      padding: 4px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     h1 {
-      font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+      font-size: clamp(1.5rem, 3vw, 2.45rem);
       font-weight: 700;
-      line-height: 1.18;
-      letter-spacing: -0.02em;
+      line-height: 1.2;
       margin-bottom: 10px;
     }
 
@@ -177,59 +183,84 @@
     }
 
     h2 {
-      font-size: clamp(1.4rem, 2.3vw, 1.9rem);
+      font-size: clamp(1.25rem, 2.2vw, 1.8rem);
       font-weight: 700;
       margin-bottom: 8px;
-      letter-spacing: -0.015em;
     }
 
     .lead {
-      font-size: 1.02rem;
+      font-size: 0.95rem;
       color: var(--text-muted);
       max-width: 780px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
+    }
+
+    /* Quick Jump Buttons on Slide 1 */
+    .quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .btn-action {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-action:hover {
+      background: var(--gold);
+      color: #111827;
+    }
+
+    .btn-action.secondary {
+      background: var(--bg-elevated);
+      border-color: var(--border-subtle);
+      color: var(--text-main);
     }
 
     /* Grids & Cards */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
+      gap: 14px;
     }
 
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      gap: 14px;
     }
 
     .grid-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
+      gap: 12px;
     }
 
     .card {
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius);
-      padding: 20px;
-      transition: var(--transition);
-    }
-
-    .card:hover {
-      border-color: var(--border);
+      padding: 16px 18px;
     }
 
     .card h3 {
-      font-size: 1.02rem;
+      font-size: 0.98rem;
       font-weight: 600;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       color: var(--text-main);
     }
 
     .card p {
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
     }
 
@@ -237,95 +268,93 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
+      padding: 3px 9px;
+      border-radius: 6px;
       background: var(--gold-soft);
       color: var(--gold);
       font-weight: 700;
-      font-size: 0.85rem;
-      margin-bottom: 12px;
+      font-size: 0.78rem;
+      margin-bottom: 10px;
     }
 
-    /* Hero Meta Row */
+    /* Meta Row */
     .meta-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 28px;
-      padding-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      padding-top: 16px;
       border-top: 1px solid var(--border-subtle);
     }
 
     .meta-item {
       background: var(--bg-elevated);
-      padding: 10px 16px;
+      padding: 10px 14px;
       border-radius: 10px;
       border: 1px solid var(--border-subtle);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
     }
 
     .meta-item strong {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--gold);
       margin-bottom: 2px;
     }
 
-    /* Interactive Time-Shift Comparison */
+    /* Time-Shift Interactive Box */
     .timeshift-box {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px;
+      padding: 16px;
     }
 
     .timeshift-stage {
       position: relative;
-      height: 210px;
-      border-radius: 12px;
+      height: 190px;
+      border-radius: 10px;
       overflow: hidden;
       border: 1px solid var(--border-subtle);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       user-select: none;
     }
 
     .ts-layer {
       position: absolute;
       inset: 0;
-      padding: 24px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
     .ts-reconstruct {
-      background: linear-gradient(135deg, #2a2112 0%, #182625 100%);
+      background: linear-gradient(135deg, #2d2211 0%, #162826 100%);
       color: #fef3c7;
     }
 
     .ts-ruins {
-      background: linear-gradient(135deg, #1b1e24 0%, #262930 100%);
+      background: linear-gradient(135deg, #1b1e24 0%, #272b33 100%);
       color: #d1d5db;
       clip-path: inset(0 50% 0 0);
     }
 
     .ts-tag {
       display: inline-block;
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 4px 10px;
+      letter-spacing: 0.06em;
+      padding: 4px 9px;
       border-radius: 6px;
       width: fit-content;
     }
 
     .ts-ruins .ts-tag {
-      background: rgba(255, 255, 255, 0.12);
-      color: #e5e7eb;
+      background: rgba(255, 255, 255, 0.14);
+      color: #f3f4f6;
     }
 
     .ts-reconstruct .ts-tag {
@@ -340,107 +369,88 @@
       left: 50%;
       width: 2px;
       background: var(--gold);
-      box-shadow: 0 0 12px var(--gold);
+      box-shadow: 0 0 10px var(--gold);
       pointer-events: none;
     }
 
     .ts-controls {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .ts-controls input[type="range"] {
       flex: 1;
+      height: 28px;
       accent-color: var(--gold);
       cursor: pointer;
     }
 
-    /* Interactive Zone Selector */
+    /* Interactive Tabs */
     .zone-tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
-    .zone-btn {
+    .zone-btn, .tab-btn {
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
       color: var(--text-muted);
-      padding: 12px;
+      padding: 10px 12px;
       border-radius: 10px;
       text-align: left;
       cursor: pointer;
       transition: var(--transition);
+      font-size: 0.82rem;
     }
 
     .zone-btn strong {
       display: block;
       color: var(--text-main);
-      font-size: 0.88rem;
-      margin-bottom: 2px;
+      font-size: 0.85rem;
     }
 
     .zone-btn span {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
     }
 
-    .zone-btn.active {
+    .zone-btn.active, .tab-btn.active {
       border-color: var(--gold);
       background: var(--gold-soft);
+      color: var(--gold);
     }
 
     .zone-btn.active strong {
       color: var(--gold);
     }
 
-    .zone-detail {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-    }
-
-    /* Interactive Tabs (4-Layer & Controller) */
     .tab-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    .tab-btn {
+    .zone-detail {
       background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      padding: 9px 16px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: var(--transition);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
     }
 
-    .tab-btn.active {
-      background: var(--gold-soft);
-      border-color: var(--gold);
-      color: var(--gold);
-      font-weight: 600;
-    }
-
-    /* Lists */
     ul.clean-list {
       list-style: none;
       display: grid;
-      gap: 8px;
-      margin-top: 10px;
+      gap: 7px;
+      margin-top: 8px;
     }
 
     ul.clean-list li {
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
-      padding-left: 18px;
+      padding-left: 16px;
       position: relative;
     }
 
@@ -452,13 +462,281 @@
       left: 0;
     }
 
-    /* Speaker Notes Drawer */
+    /* Speaker Notes */
     .notes-panel {
+      flex-shrink: 0;
       display: none;
       background: #13161c;
       border-top: 1px solid var(--border);
-      padding: 12px 24px;
-      font-size: 0.86rem;
+      padding: 10px 18px;
+      font-size: 0.82rem;
+      color: #d1d5db;
+    }
+
+    .notes-panel.open {
+      display: block;
+    }
+
+    .notes-panel strong {
+      color: var(--gold);
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      margin-right: 6px;
+    }
+
+    /* Footer Navigation (Always Pinned) */
+    footer {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 18px;
+      background: #12151b;
+      border-top: 1px solid var(--border-subtle);
+      z-index: 20;
+    }
+
+    .slide-counter {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .nav-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-nav {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-nav.primary {
+      background: var(--gold);
+      color: #111827;
+      border-color: var(--gold);
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Grid Modal */
+    .grid-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 12, 16, 0.96);
+      z-index: 50;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .grid-modal.open {
+      display: block;
+    }
+
+    .grid-modal-header {
+      max-width: 1020px;
+      margin: 0 auto 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .overview-cards {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .overview-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+    }
+
+    .overview-item.current {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .overview-item span {
+      font-size: 0.72rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .overview-item h4 {
+      font-size: 0.88rem;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 768px) {
+      .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .zone-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .slide {
+        padding: 20px 18px;
+      }
+      .brand span.sub {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <div>Exploring Lembah Bujang <span class="sub">| Interactive VR Pitch Deck</span></div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-pill" id="toggleNotesBtn">Notes</button>
+      <button class="btn-pill" id="openGridBtn">All Slides</button>
+    </div>
+  </header>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <main id="slideStage">
+    <!-- SLIDE 1 -->
+    <section class="slide active" data-title="Title & Project Identity" data-note="Perkenalkan tajuk baharu projek yang merangkumi keseluruhan tamadun Kedah Tua—seni bina candi, peleburan besi Sungai Batu, dan perdagangan maritim Sungai Merbok.">
+      <span class="eyebrow">SDCZK2993 Academic Project 1 • Interactive VR Proposal</span>
+      <h1>Exploring Lembah Bujang:<br><span class="highlight">Discovering the Ancient Civilization of Kedah Tua</span></h1>
+      <p class="lead">An interactive standalone Virtual Reality heritage simulation designed for Meta Quest 3S—reconstructing Southeast Asia's earliest maritime entrepot, iron-smelting industry, and sacred architecture.</p>
+
+      <div class="quick-actions">
+        <button class="btn-action" onclick="updateSlide(3)">Try Time-Shift Demo →</button>
+        <button class="btn-action secondary" onclick="updateSlide(4)">Explore 3 VR Zones →</button>
+      </div>
+
+      <div class="meta-strip">
+        <div class="meta-item">
+          <strong>Presenter</strong>
+          Muhammad Zulfaqar bin Zainal A'bidin (305741)
+        </div>
+        <div class="meta-item">
+          <strong>Institution</strong>
+          Universiti Utara Malaysia (UUM)
+        </div>
+        <div class="meta-item">
+          <strong>Target Platform</strong>
+          Meta Quest 3S (Standalone VR)
+        </div>
+        <div class="meta-item">
+          <strong>Core Toolchain</strong>
+          Unity &amp; Blender 4.x
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide" data-title="Historical Significance of Kedah Tua" data-note="Tekankan bahawa Kedah Tua (Abad ke-5 hingga ke-14 Masihi) ialah pusat tamadun bersepadu yang menghubungkan perdagangan Timur dan Barat.">
+      <span class="eyebrow">01 • Archaeological &amp; Historical Context</span>
+      <h2>The Cradle of Early Southeast Asian Civilization</h2>
+      <p class="lead">Strategically anchored beneath Gunung Jerai along the Sungai Merbok and Sungai Muda basins, Kedah Tua thrived as an international maritime and industrial hub (5th–14th Century CE).</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="badge-num">01</div>
+          <h3>Sacred Candi Complexes</h3>
+          <p>Over 50 Hindu-Buddhist temple structures (Candi Bukit Batu Pahat &amp; Candi Bendang Dalam) reflecting early cosmopolitan cultural exchange.</p>
+        </div>
+        <div class="card">
+          <div class="badge-num">02</div>
+          <h3>Sungai Batu Iron Industry</h3>
+          <p>Archaeological evidence of ancient furnaces, tuyeres, and iron slag proving large-scale metallurgical production predating regional kingdoms.</p>
+        </div>
+        <div class="card">
+          <div class="badge-num">03</div>
+          <h3>Sungai Merbok Entrepot</h3>
+          <p>Ancient riverine wooden jetties and port facilities connecting traders from Arabia, India, and China across the Strait of Malacca.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide" data-title="Problem Statement" data-note="Jelaskan tiga jurang utama pembelajaran sejarah konvensional: sukar membayangkan struktur asal daripada runtuhan batu, paparan statik, dan kurang interaksi kontekstual.">
+      <span class="eyebrow">02 • Problem Statement</span>
+      <h2>Why Conventional Heritage Learning Falls Short</h2>
+      <p class="lead">Visitors and students struggle to appreciate the scale and sophistication of Kedah Tua when relying solely on physical ruins and static text displays.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="badge-num">1</div>
+          <h3>Fragmented Structural Ruins</h3>
+          <p>Remaining stone plinths and laterite foundations make it hard to visualize intact timber roofs, port jetties, and smelting workshops.</p>
+        </div>
+        <div class="card">
+          <div class="badge-num">2</div>
+          <h3>Passive &amp; Text-Heavy Displays</h3>
+          <p>Conventional museum panels present history linearly, offering minimal spatial presence or hands-on exploration for digital-native learners.</p>
+        </div>
+        <div class="card">
+          <div class="badge-num">3</div>
+          <h3>Disconnected Historical Context</h3>
+          <p>Isolated artifacts rarely show how iron smelting at Sungai Batu directly fueled maritime trade along Sungai Merbok.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide" data-title="Interactive Time-Shift Demo" data-note="Seret slider di bawah ini untuk membandingkan runtuhan hari ini dengan rekonstruksi 3D zaman kegemilangan Kedah Tua.">
+      <span class="eyebrow">03 • Proposed Solution (Interactive Demo)</span>
+      <h2>Interactive Time-Shift VR Heritage Experience</h2>
+      <p class="lead">Drag the slider below to preview how Meta Quest 3S users toggle instantaneously between modern archaeological ruins and historical 3D reconstructions.</p>
+
+      <div class="timeshift-box">
+        <div class="timeshift-stage" id="tsStage">
+          <div class="ts-layer ts-reconstruct">
+            <span class="ts-tag">Golden-Era 3D Reconstruction (Kedah Tua)</span>
+            <div>
+              <h3>Intact Timber Superstructure &amp; Active Port</h3>
+              <p style="font-size:0.84rem; opacity:0.92;">Full-scale Blender 3D architecture with tiled roofs, glowing Sungai Batu smelting furnaces, moored merchant vessels, and spatial audio.</p>
+            </div>
+          </div>
+          <div class="ts-layer ts-ruins" id="tsRuinsLayer">
+            <span class="ts-tag">Current Archaeological Ruins (Today)</span>
+            <div>
+              <h3>Exposed Stone Plinths &amp; Excavated Foundations</h3>
+              <p style="font-size:0.84rem; opacity:0.92;">Accurate spatial layout of preserved granite and laterite remains as documented at Lembah Bujang archaeological sites.</p>
+            </div>
+          </div>
+          <div class="ts-divider" id="tsDivider"></div>
+        </div>
+
+        <div class="ts-controls">
+          <span style="font-size:0.78rem; color:var(--text-muted);">Ruins</span>
+          <input type="range" min="0" max="100" value="50" id="tsSlider" aria-label="Time-Shift Slider" />
+          <span style="font-size:0.78rem; color:var(--gold); font-weight:600;">3D Reconstruction</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide" data-title="Virtual Environment Zones" data-note="Tekan setiap tab zon untuk menerangkan peranan Central Hub dan tiga zon tematik.">
+      <span class="eyebrow">04 • Virtual Environment Architecture (Interactive)</span>
+      <h2>Ce: 0.86rem;
       color: #d1d5db;
     }
 
