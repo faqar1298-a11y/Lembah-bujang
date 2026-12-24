@@ -5,836 +5,253 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Exploring Lembah Bujang | Discovering the Ancient Civilization of Kedah Tua</title>
   <script>
-    var currentPage = 0;
+    var cur = 0;
 
-    function goToPage(index) {
+    function go(n) {
       var pages = document.querySelectorAll(".page");
-      if (!pages || pages.length === 0) return;
-
-      if (index < 0) index = 0;
-      if (index >= pages.length) index = pages.length - 1;
-      currentPage = index;
-
+      if (!pages.length) return;
+      cur = Math.max(0, Math.min(pages.length - 1, n));
       for (var i = 0; i < pages.length; i++) {
-        if (i === currentPage) {
-          pages[i].classList.add("active");
-        } else {
-          pages[i].classList.remove("active");
-        }
+        pages[i].style.display = (i === cur) ? "block" : "none";
       }
-
-      var jump = document.getElementById("pageJump");
-      if (jump) {
-        jump.selectedIndex = currentPage;
-        jump.value = String(currentPage);
-      }
-
-      var counter = document.getElementById("pageCounter");
-      if (counter) {
-        counter.textContent = "Page " + (currentPage + 1) + " of " + pages.length;
-      }
-
-      var fill = document.getElementById("progressFill");
-      if (fill) {
-        fill.style.width = (((currentPage + 1) / pages.length) * 100) + "%";
-      }
-
-      var prevBtn = document.getElementById("prevBtn");
-      var nextBtn = document.getElementById("nextBtn");
-      if (prevBtn) prevBtn.disabled = (currentPage === 0);
-      if (nextBtn) nextBtn.disabled = (currentPage === pages.length - 1);
-
+      var sel = document.getElementById("pageJump");
+      if (sel) sel.selectedIndex = cur;
+      var fill = document.getElementById("prog");
+      if (fill) fill.style.width = (((cur + 1) / pages.length) * 100) + "%";
       window.scrollTo(0, 0);
     }
 
-    function setTS(val) {
-      var slider = document.getElementById("tsSlider");
-      var ruins = document.getElementById("tsRuins");
-      var line = document.getElementById("tsLine");
-      if (slider) slider.value = val;
-      if (ruins) ruins.style.clipPath = "inset(0 " + (100 - val) + "% 0 0)";
-      if (line) line.style.left = val + "%";
+    function setTS(v) {
+      document.getElementById("tsRange").value = v;
+      document.getElementById("tsRuins").style.clipPath = "inset(0 " + (100 - v) + "% 0 0)";
+      document.getElementById("tsLine").style.left = v + "%";
     }
 
-    function activateTab(btn) {
-      if (!btn || !btn.parentElement) return;
-      var tabs = btn.parentElement.querySelectorAll(".tab-btn");
-      for (var i = 0; i < tabs.length; i++) {
-        tabs[i].classList.remove("active");
-      }
-      btn.classList.add("active");
+    function pickTab(btn, boxId, title, desc, color) {
+      var all = btn.parentElement.querySelectorAll(".tbtn");
+      for (var i = 0; i < all.length; i++) all[i].classList.remove("on");
+      btn.classList.add("on");
+      document.getElementById(boxId).innerHTML =
+        "<h3 style='color:" + (color || "#d4af37") + ";margin-bottom:6px;'>" + title + "</h3><p>" + desc + "</p>";
     }
-
-    function showZone(key, btn) {
-      activateTab(btn);
-      var data = {
-        hub: {
-          title: "Central Hub — Orientation Pavilion & Floating 3D Map",
-          desc: "An open-air traditional timber pavilion overlooking Gunung Jerai and the Merbok river valley where users master VR controls before teleporting.",
-          b1: "Interactive 3D topographic map with zone selection pins.",
-          b2: "Guided tutorial for Point-and-Teleport movement and artefact grabbing."
-        },
-        candi: {
-          title: "Zone 1: Candi Zone — Candi Bukit Batu Pahat (Site 8) & Candi Bendang Dalam (Site 50)",
-          desc: "Reconstructs Kedah Tua sacred Hindu-Buddhist architecture out of 50+ temple sites, contrasting granite pillar bases with intact timber roofs.",
-          b1: "Instant Time-Shift toggle between excavated stone bases and intact temple roofs.",
-          b2: "Architectural hotspots explaining granite, laterite, and brick materials."
-        },
-        furnace: {
-          title: "Zone 2: Furnace Zone — Sungai Batu Iron-Smelting Workshops",
-          desc: "Recreates Southeast Asia earliest industrial iron-smelting complex that supplied high-grade iron across regional maritime networks.",
-          b1: "Inspect clay tuyeres (air pipes), smelting furnaces, and iron slag mounds.",
-          b2: "Spatial audio of crackling furnace embers, bellows airflow, and hammering."
-        },
-        maritime: {
-          title: "Zone 3: Maritime Trading Hub — Sungai Merbok Ancient Port",
-          desc: "Depicts bustling riverine wooden jetties where local iron ingots and forest goods were traded for foreign ceramics and glass beads.",
-          b1: "Grab and inspect trade commodities (celadon ceramics, glass beads, iron blooms).",
-          b2: "Visual storytelling showing Gunung Jerai as a landmark for ancient mariners."
-        }
-      };
-      var z = data[key];
-      var box = document.getElementById("zoneBox");
-      if (z && box) {
-        box.innerHTML =
-          "<h3 style='color:#d4af37;margin-bottom:6px;'>" + z.title + "</h3>" +
-          "<p style='margin-bottom:8px;'>" + z.desc + "</p>" +
-          "<ul class='clean-list'><li>" + z.b1 + "</li><li>" + z.b2 + "</li></ul>";
-      }
-    }
-
-    function showLayer(idx, btn) {
-      activateTab(btn);
-      var layers = [
-        { t: "Layer 1: Spatial & Environmental Context", d: "Establishes geographical orientation through Gunung Jerai landmarks, river networks, and golden-hour atmospheric lighting—helping users understand why Kedah Tua flourished." },
-        { t: "Layer 2: Architectural & Structural Reconstruction", d: "Delivers visual clarity via the Time-Shift system, contrasting preserved archaeological stone bases with historically grounded 3D timber and brick superstructures." },
-        { t: "Layer 3: Interactive Artefact Hotspots", d: "Allows users to physically pick up, rotate, and inspect 6+ interactive artefacts (tuyeres, iron blooms, ceramics, ritual reliquaries) using Meta Quest 3S Touch Plus controllers." },
-        { t: "Layer 4: Audio Narration & Guided Reflection", d: "Provides concise bilingual voiceovers, synchronized subtitles, and checkpoint reflection prompts so learners retain historical significance without reading walls of text." }
-      ];
-      var box = document.getElementById("layerBox");
-      if (layers[idx] && box) {
-        box.innerHTML = "<h3 style='color:#d4af37;margin-bottom:6px;'>" + layers[idx].t + "</h3><p>" + layers[idx].d + "</p>";
-      }
-    }
-
-    function showCtrl(idx, btn) {
-      activateTab(btn);
-      var ctrls = [
-        { t: "Thumbstick — Comfort Point-and-Teleport Locomotion", d: "Projects a curved parabolic arc onto walkable terrain with a subtle comfort vignette during movement to prevent VR motion sickness." },
-        { t: "Grip & Index Trigger — Direct Artefact Grabbing", d: "Enables natural hand-pose grabbing of archaeological items at the 9 Discovery Points to inspect textures and contextual labels up close." },
-        { t: "Primary Button (A / X) — Instant Time-Shift Toggle", d: "Switches the surrounding environment smoothly between modern archaeological ruins and the golden-era 3D reconstruction." },
-        { t: "Wrist HUD Menu — Non-Intrusive Navigation", d: "Tilting the left wrist reveals a minimalist floating menu for zone teleportation, audio subtitles, and language switching (BM / EN)." }
-      ];
-      var box = document.getElementById("ctrlBox");
-      if (ctrls[idx] && box) {
-        box.innerHTML = "<h3 style='color:#2dd4bf;margin-bottom:6px;'>" + ctrls[idx].t + "</h3><p>" + ctrls[idx].d + "</p>";
-      }
-    }
-
-    function showPhase(idx, btn) {
-      activateTab(btn);
-      var phases = [
-        { t: "Phase 1 (Weeks 1–5): Archaeological Research & Blender 3D Assets", d: "Historical reference verification and modular 3D modeling of Candi Bukit Batu Pahat, Candi Bendang Dalam, Sungai Batu smelting furnaces, and Sungai Merbok jetties." },
-        { t: "Phase 2 (Weeks 6–11): Unity VR Scene & Interaction Integration", d: "Environment assembly in Unity, Point-and-Teleport locomotion, Time-Shift shader/toggle mechanics, and Touch Plus artefact grabbing scripts." },
-        { t: "Phase 3 (Weeks 12–16): Spatial Audio & Meta Quest 3S Optimization", d: "Bilingual voiceover narration, ambient historical soundscapes, frame-rate profiling (72–90 FPS), and standalone APK builds for Meta Quest 3S." },
-        { t: "Phase 4 (Weeks 17–20): User Acceptance Testing (UAT) & Final Report", d: "Hands-on VR evaluation sessions with UUM students, 4-section questionnaire analysis, and final FYP thesis documentation." }
-      ];
-      var box = document.getElementById("phaseBox");
-      if (phases[idx] && box) {
-        box.innerHTML = "<h3 style='color:#d4af37;margin-bottom:6px;'>" + phases[idx].t + "</h3><p>" + phases[idx].d + "</p>";
-      }
-    }
-
-    document.addEventListener("keydown", function(e) {
-      if (e.key === "ArrowRight") goToPage(currentPage + 1);
-      if (e.key === "ArrowLeft") goToPage(currentPage - 1);
-    });
   </script>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-    body {
-      background: #0f1115;
-      color: #f3f4f6;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      line-height: 1.5;
-      padding-top: 64px;
-      padding-bottom: 76px;
-    }
-
-    /* Fixed Top Bar */
-    .top-bar {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: 56px;
-      z-index: 100;
-      background: #13161c;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 16px;
-      gap: 10px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
-
-    .dot {
-      width: 9px; height: 9px;
-      border-radius: 50%;
-      background: #d4af37;
-      box-shadow: 0 0 8px #d4af37;
-      flex-shrink: 0;
-    }
-
-    .page-select {
-      background: #1f242e;
-      color: #d4af37;
-      border: 1px solid rgba(212,175,55,0.45);
-      padding: 7px 10px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      max-width: 195px;
-      cursor: pointer;
-    }
-
-    .progress-bar {
-      position: fixed;
-      top: 56px; left: 0; right: 0;
-      height: 3px;
-      z-index: 100;
-      background: rgba(255,255,255,0.08);
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 12.5%;
-      background: linear-gradient(90deg, #d4af37, #2dd4bf);
-      transition: width 0.25s ease;
-    }
-
-    /* Page Container */
-    .stage {
-      max-width: 940px;
-      margin: 0 auto;
-      padding: 12px 14px;
-    }
-
-    .page {
-      display: none;
-      background: #171a21;
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 16px;
-      padding: 24px 22px;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.45);
-    }
-
-    .page.active {
-      display: block;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #d4af37;
-      background: rgba(212,175,55,0.15);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    h1 { font-size: clamp(1.45rem, 3.2vw, 2.3rem); line-height: 1.22; margin-bottom: 10px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0f1115; color: #f3f4f6; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
+    .top { position: sticky; top: 0; z-index: 20; background: #13161c; border-bottom: 1px solid rgba(255,255,255,0.1); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.88rem; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #d4af37; flex-shrink: 0; }
+    select { background: #1f242e; color: #d4af37; border: 1px solid rgba(212,175,55,0.5); padding: 7px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; max-width: 195px; }
+    .bar { height: 3px; background: rgba(255,255,255,0.08); }
+    .prog { height: 100%; width: 12.5%; background: linear-gradient(90deg, #d4af37, #2dd4bf); transition: width 0.25s; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 16px 14px 36px; }
+    .page { display: none; background: #171a21; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 24px 20px; box-shadow: 0 14px 36px rgba(0,0,0,0.45); }
+    .tag { display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #d4af37; background: rgba(212,175,55,0.15); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
+    h1 { font-size: clamp(1.45rem, 3.2vw, 2.2rem); line-height: 1.22; margin-bottom: 10px; }
     h1 span { color: #d4af37; }
-    h2 { font-size: clamp(1.2rem, 2.4vw, 1.7rem); margin-bottom: 8px; }
-    .lead { color: #9ca3af; font-size: 0.94rem; margin-bottom: 18px; }
-
-    .btn-cta {
-      display: inline-block;
-      background: #d4af37;
-      color: #111827;
-      border: none;
-      padding: 12px 20px;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-bottom: 18px;
-    }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-
-    .card {
-      background: #1f242e;
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 12px;
-      padding: 15px;
-    }
-
-    .card h3 { font-size: 0.96rem; margin-bottom: 6px; }
-    .card p { font-size: 0.86rem; color: #9ca3af; }
-
-    .badge {
-      display: inline-block;
-      background: rgba(212,175,55,0.16);
-      color: #d4af37;
-      font-weight: 700;
-      font-size: 0.7rem;
-      padding: 2px 8px;
-      border-radius: 5px;
-      margin-bottom: 6px;
-    }
-
-    .tab-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .tab-btn {
-      background: #1f242e;
-      border: 1px solid rgba(255,255,255,0.1);
-      color: #9ca3af;
-      padding: 10px;
-      border-radius: 10px;
-      font-size: 0.8rem;
-      text-align: left;
-      cursor: pointer;
-    }
-
-    .tab-btn strong { display: block; color: #f3f4f6; }
-    .tab-btn.active { border-color: #d4af37; background: rgba(212,175,55,0.16); color: #d4af37; }
-    .tab-btn.active strong { color: #d4af37; }
-
-    /* Time-Shift */
-    .ts-stage {
-      position: relative;
-      height: 180px;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.12);
-      margin-bottom: 12px;
-    }
-
-    .ts-layer {
-      position: absolute;
-      inset: 0;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .ts-reconstruct { background: linear-gradient(135deg, #332612, #162b28); color: #fef3c7; }
-    .ts-ruins { background: linear-gradient(135deg, #1b1e24, #2a2e37); color: #e5e7eb; clip-path: inset(0 50% 0 0); }
-
-    .ts-tag { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; padding: 3px 8px; border-radius: 5px; width: fit-content; }
-    .ts-ruins .ts-tag { background: rgba(255,255,255,0.15); }
-    .ts-reconstruct .ts-tag { background: #d4af37; color: #111827; }
-
-    .ts-line { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #d4af37; pointer-events: none; }
-
-    .ts-controls { display: flex; align-items: center; gap: 8px; }
-    .ts-controls input[type="range"] { flex: 1; height: 32px; accent-color: #d4af37; }
-    .mini-btn { background: #171a21; color: #f3f4f6; border: 1px solid rgba(212,175,55,0.4); padding: 7px 10px; border-radius: 8px; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
-
-    ul.clean-list { list-style: none; display: grid; gap: 6px; margin-top: 6px; }
-    ul.clean-list li { font-size: 0.85rem; color: #9ca3af; padding-left: 14px; position: relative; }
-    ul.clean-list li::before { content: "•"; color: #d4af37; position: absolute; left: 0; }
-
-    /* Fixed Bottom Bar */
-    .bottom-bar {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      height: 62px;
-      z-index: 100;
-      background: #13161c;
-      border-top: 1px solid rgba(255,255,255,0.12);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 16px;
-    }
-
-    .page-counter { font-size: 0.84rem; font-weight: 700; color: #9ca3af; }
-    .nav-btns { display: flex; gap: 8px; }
-
-    .btn-nav {
-      background: #1f242e;
-      color: #f3f4f6;
-      border: 1px solid rgba(255,255,255,0.15);
-      padding: 9px 15px;
-      border-radius: 9px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-nav.next { background: #d4af37; color: #111827; border-color: #d4af37; }
-    .btn-nav:disabled { opacity: 0.35; cursor: not-allowed; }
-
-    @media (max-width: 720px) {
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
-      .tab-grid { grid-template-columns: repeat(2, 1fr); }
-    }
+    h2 { font-size: clamp(1.2rem, 2.4vw, 1.65rem); margin-bottom: 8px; }
+    .lead { color: #9ca3af; font-size: 0.92rem; margin-bottom: 16px; }
+    .g2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .card { background: #1f242e; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 14px; }
+    .card h3 { font-size: 0.95rem; margin-bottom: 5px; }
+    .card p { font-size: 0.85rem; color: #9ca3af; }
+    .bdg { display: inline-block; background: rgba(212,175,55,0.16); color: #d4af37; font-weight: 700; font-size: 0.7rem; padding: 2px 7px; border-radius: 5px; margin-bottom: 5px; }
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+    .tbtn { background: #1f242e; border: 1px solid rgba(255,255,255,0.1); color: #9ca3af; padding: 9px; border-radius: 10px; font-size: 0.78rem; text-align: left; cursor: pointer; }
+    .tbtn strong { display: block; color: #f3f4f6; }
+    .tbtn.on { border-color: #d4af37; background: rgba(212,175,55,0.16); color: #d4af37; }
+    .tbtn.on strong { color: #d4af37; }
+    .ts-box { position: relative; height: 170px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); margin-bottom: 12px; }
+    .ts-l { position: absolute; inset: 0; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
+    .ts-rec { background: linear-gradient(135deg, #332612, #162b28); color: #fef3c7; }
+    .ts-rui { background: linear-gradient(135deg, #1b1e24, #2a2e37); color: #e5e7eb; clip-path: inset(0 50% 0 0); }
+    .ts-line { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #d4af37; }
+    .ts-ctrl { display: flex; align-items: center; gap: 8px; }
+    .ts-ctrl input { flex: 1; height: 30px; accent-color: #d4af37; }
+    .pnav { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .btn { background: #1f242e; color: #f3f4f6; border: 1px solid rgba(255,255,255,0.15); padding: 10px 16px; border-radius: 10px; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+    .btn.gold { background: #d4af37; color: #111827; border-color: #d4af37; }
+    ul { list-style: none; display: grid; gap: 5px; margin-top: 6px; }
+    li { font-size: 0.84rem; color: #9ca3af; padding-left: 13px; position: relative; }
+    li::before { content: "•"; color: #d4af37; position: absolute; left: 0; }
+    @media (max-width: 720px) { .g2, .g3 { grid-template-columns: 1fr; } .tabs { grid-template-columns: repeat(2, 1fr); } }
   </style>
 </head>
 <body>
 
-  <!-- TOP BAR WITH SYNCED DROPDOWN -->
-  <header class="top-bar">
-    <div class="brand">
-      <div class="dot"></div>
-      <span>Exploring Lembah Bujang</span>
-    </div>
-    <select class="page-select" id="pageJump" onchange="goToPage(this.selectedIndex)" aria-label="Select page">
-      <option value="0">1. Cover Title</option>
-      <option value="1">2. Context &amp; Problem</option>
-      <option value="2">3. Time-Shift VR Demo</option>
-      <option value="3">4. VR Zones Explorer</option>
-      <option value="4">5. 4-Layer Architecture</option>
-      <option value="5">6. Quest 3S Controls</option>
-      <option value="6">7. 20-Week Roadmap</option>
-      <option value="7">8. UAT &amp; References</option>
+  <header class="top">
+    <div class="brand"><div class="dot"></div><span>Exploring Lembah Bujang</span></div>
+    <select id="pageJump" onchange="go(this.selectedIndex)">
+      <option>1. Cover Title</option>
+      <option>2. Context &amp; Problem</option>
+      <option>3. Time-Shift Demo</option>
+      <option>4. VR Zones Explorer</option>
+      <option>5. 4-Layer Architecture</option>
+      <option>6. Quest 3S Controls</option>
+      <option>7. 20-Week Roadmap</option>
+      <option>8. UAT &amp; References</option>
     </select>
   </header>
+  <div class="bar"><div class="prog" id="prog"></div></div>
 
-  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-
-  <!-- PAGES -->
-  <main class="stage">
+  <main class="wrap">
 
     <!-- PAGE 1 -->
-    <section class="page active">
-      <span class="eyebrow">SDCZK2993 Academic Project 1 • Interactive VR Proposal</span>
+    <section class="page" style="display:block;">
+      <span class="tag">Page 1 of 8 • SDCZK2993 Academic Project 1</span>
       <h1>Exploring Lembah Bujang:<br><span>Discovering the Ancient Civilization of Kedah Tua</span></h1>
-      <p class="lead">An interactive standalone Virtual Reality heritage simulation designed for Meta Quest 3S—reconstructing Southeast Asia's earliest maritime entrepot, iron-smelting industry, and sacred architecture.</p>
-
-      <button class="btn-cta" type="button" onclick="goToPage(1)">Start Presentation (Next Page →)</button>
-
-      <div class="grid-2">
-        <div class="card"><div class="badge">PRESENTER</div><p style="color:#f3f4f6;">Muhammad Zulfaqar bin Zainal A'bidin (305741)</p></div>
-        <div class="card"><div class="badge">INSTITUTION</div><p style="color:#f3f4f6;">Universiti Utara Malaysia (UUM)</p></div>
-        <div class="card"><div class="badge">TARGET PLATFORM</div><p style="color:#f3f4f6;">Meta Quest 3S (Standalone VR)</p></div>
-        <div class="card"><div class="badge">DEVELOPMENT STACK</div><p style="color:#f3f4f6;">Unity XR Toolkit &amp; Blender 4.x</p></div>
+      <p class="lead">An interactive standalone Virtual Reality heritage simulation for Meta Quest 3S—reconstructing Southeast Asia's earliest maritime entrepot, iron-smelting industry, and sacred architecture.</p>
+      <div class="g2">
+        <div class="card"><div class="bdg">PRESENTER</div><p style="color:#f3f4f6;">Muhammad Zulfaqar bin Zainal A'bidin (305741)</p></div>
+        <div class="card"><div class="bdg">INSTITUTION</div><p style="color:#f3f4f6;">Universiti Utara Malaysia (UUM)</p></div>
+        <div class="card"><div class="bdg">PLATFORM</div><p style="color:#f3f4f6;">Meta Quest 3S (Standalone VR)</p></div>
+        <div class="card"><div class="bdg">TOOLCHAIN</div><p style="color:#f3f4f6;">Unity XR Toolkit &amp; Blender 4.x</p></div>
+      </div>
+      <div class="pnav">
+        <span style="font-size:0.8rem;color:#9ca3af;">Page 1 / 8</span>
+        <button class="btn gold" type="button" onclick="go(1)">Start Presentation (Next Page →)</button>
       </div>
     </section>
 
     <!-- PAGE 2 -->
     <section class="page">
-      <span class="eyebrow">Page 2 • Historical Significance &amp; Problem Statement</span>
+      <span class="tag">Page 2 of 8 • Context &amp; Problem Statement</span>
       <h2>Why Kedah Tua Needs Interactive VR Reconstruction</h2>
-      <p class="lead">Flourishing between the 5th and 14th centuries CE beneath Gunung Jerai, Kedah Tua united sacred temple architecture, iron metallurgy, and maritime trade—yet conventional learning limits student visualization.</p>
-
-      <div class="grid-3">
-        <div class="card">
-          <div class="badge">GAP 01</div>
-          <h3>Fragmented Stone Ruins</h3>
-          <p>Remaining stone foundations at Candi Bukit Batu Pahat and Candi Bendang Dalam make it hard to visualize intact timber superstructures.</p>
-        </div>
-        <div class="card">
-          <div class="badge">GAP 02</div>
-          <h3>Static Museum Displays</h3>
-          <p>Text-heavy panels present archaeological discoveries passively without spatial presence or hands-on artefact inspection.</p>
-        </div>
-        <div class="card">
-          <div class="badge">GAP 03</div>
-          <h3>Disconnected Context</h3>
-          <p>Learners struggle to connect Sungai Batu iron smelting with ancient port trade along the Sungai Merbok estuary.</p>
-        </div>
+      <p class="lead">Flourishing from the 5th–14th century CE beneath Gunung Jerai, Kedah Tua united sacred temple architecture, iron metallurgy, and maritime trade—yet static displays limit visualization.</p>
+      <div class="g3">
+        <div class="card"><div class="bdg">GAP 01</div><h3>Fragmented Ruins</h3><p>Remaining stone plinths at Candi Bukit Batu Pahat and Candi Bendang Dalam make intact timber roofs hard to imagine.</p></div>
+        <div class="card"><div class="bdg">GAP 02</div><h3>Passive Displays</h3><p>Text-heavy museum panels lack spatial presence and hands-on artefact inspection for students.</p></div>
+        <div class="card"><div class="bdg">GAP 03</div><h3>Disconnected Sites</h3><p>Visitors rarely see how Sungai Batu iron smelting directly powered trade along Sungai Merbok.</p></div>
+      </div>
+      <div class="pnav">
+        <button class="btn" type="button" onclick="go(0)">← Previous</button>
+        <button class="btn gold" type="button" onclick="go(2)">Next Page →</button>
       </div>
     </section>
 
     <!-- PAGE 3 -->
     <section class="page">
-      <span class="eyebrow">Page 3 • Proposed VR Solution (Interactive)</span>
+      <span class="tag">Page 3 of 8 • Proposed VR Solution</span>
       <h2>Instant Time-Shift Comparison System</h2>
-      <p class="lead">Drag the slider or tap the buttons below to preview how Meta Quest 3S users switch between modern archaeological ruins and golden-era 3D reconstructions.</p>
-
-      <div class="card" style="border-color: rgba(212,175,55,0.35);">
-        <div class="ts-stage">
-          <div class="ts-layer ts-reconstruct">
-            <span class="ts-tag">Golden-Era 3D Reconstruction (Kedah Tua)</span>
-            <div>
-              <h3>Intact Timber Superstructure &amp; Active Port</h3>
-              <p style="font-size:0.82rem;color:#fef3c7;">Full-scale Blender 3D architecture with tiled roofs, glowing Sungai Batu smelting furnaces, and moored merchant vessels.</p>
-            </div>
+      <p class="lead">Drag the slider or tap the buttons below to compare modern archaeological ruins with golden-era 3D reconstructions.</p>
+      <div class="card" style="border-color:rgba(212,175,55,0.35);">
+        <div class="ts-box">
+          <div class="ts-l ts-rec">
+            <span class="bdg" style="background:#d4af37;color:#111827;">3D RECONSTRUCTION (KEDAH TUA)</span>
+            <div><h3>Intact Timber Superstructure &amp; Active Port</h3><p style="color:#fef3c7;">Full-scale Blender 3D architecture with tiled roofs, glowing Sungai Batu furnaces, and moored ships.</p></div>
           </div>
-          <div class="ts-layer ts-ruins" id="tsRuins">
-            <span class="ts-tag">Current Archaeological Ruins (Today)</span>
-            <div>
-              <h3>Exposed Stone Plinths &amp; Excavated Foundations</h3>
-              <p style="font-size:0.82rem;color:#e5e7eb;">Accurate spatial layout of preserved granite and laterite remains as documented at Lembah Bujang sites.</p>
-            </div>
+          <div class="ts-l ts-rui" id="tsRuins">
+            <span class="bdg">ARCHAEOLOGICAL RUINS (TODAY)</span>
+            <div><h3>Exposed Stone Plinths &amp; Foundations</h3><p style="color:#e5e7eb;">Accurate spatial layout of preserved granite and laterite remains at Lembah Bujang.</p></div>
           </div>
           <div class="ts-line" id="tsLine"></div>
         </div>
-
-        <div class="ts-controls">
-          <button class="mini-btn" type="button" onclick="setTS(100)">Today's Ruins</button>
-          <input type="range" min="0" max="100" value="50" id="tsSlider" oninput="setTS(this.value)" />
-          <button class="mini-btn" type="button" onclick="setTS(0)">3D Reconstruction</button>
-        </d1;
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 16px;
-      padding: 24px 22px;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.45);
-    }
-
-    .page.active {
-      display: block;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #d4af37;
-      background: rgba(212,175,55,0.15);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    h1 { font-size: clamp(1.45rem, 3.2vw, 2.3rem); line-height: 1.22; margin-bottom: 10px; }
-    h1 span { color: #d4af37; }
-    h2 { font-size: clamp(1.2rem, 2.4vw, 1.7rem); margin-bottom: 8px; }
-    .lead { color: #9ca3af; font-size: 0.94rem; margin-bottom: 18px; }
-
-    .btn-cta {
-      display: inline-block;
-      background: #d4af37;
-      color: #111827;
-      border: none;
-      padding: 12px 20px;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-bottom: 18px;
-    }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-
-    .card {
-      background: #1f242e;
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 12px;
-      padding: 15px;
-    }
-
-    .card h3 { font-size: 0.96rem; margin-bottom: 6px; }
-    .card p { font-size: 0.86rem; color: #9ca3af; }
-
-    .badge {
-      display: inline-block;
-      background: rgba(212,175,55,0.16);
-      color: #d4af37;
-      font-weight: 700;
-      font-size: 0.7rem;
-      padding: 2px 8px;
-      border-radius: 5px;
-      margin-bottom: 6px;
-    }
-
-    .tab-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .tab-btn {
-      background: #1f242e;
-      border: 1px solid rgba(255,255,255,0.1);
-      color: #9ca3af;
-      padding: 10px;
-      border-radius: 10px;
-      font-size: 0.8rem;
-      text-align: left;
-      cursor: pointer;
-    }
-
-    .tab-btn strong { display: block; color: #f3f4f6; }
-    .tab-btn.active { border-color: #d4af37; background: rgba(212,175,55,0.16); color: #d4af37; }
-    .tab-btn.active strong { color: #d4af37; }
-
-    /* Time-Shift */
-    .ts-stage {
-      position: relative;
-      height: 180px;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.12);
-      margin-bottom: 12px;
-    }
-
-    .ts-layer {
-      position: absolute;
-      inset: 0;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .ts-reconstruct { background: linear-gradient(135deg, #332612, #162b28); color: #fef3c7; }
-    .ts-ruins { background: linear-gradient(135deg, #1b1e24, #2a2e37); color: #e5e7eb; clip-path: inset(0 50% 0 0); }
-
-    .ts-tag { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; padding: 3px 8px; border-radius: 5px; width: fit-content; }
-    .ts-ruins .ts-tag { background: rgba(255,255,255,0.15); }
-    .ts-reconstruct .ts-tag { background: #d4af37; color: #111827; }
-
-    .ts-line { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #d4af37; pointer-events: none; }
-
-    .ts-controls { display: flex; align-items: center; gap: 8px; }
-    .ts-controls input[type="range"] { flex: 1; height: 32px; accent-color: #d4af37; }
-    .mini-btn { background: #171a21; color: #f3f4f6; border: 1px solid rgba(212,175,55,0.4); padding: 7px 10px; border-radius: 8px; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
-
-    ul.clean-list { list-style: none; display: grid; gap: 6px; margin-top: 6px; }
-    ul.clean-list li { font-size: 0.85rem; color: #9ca3af; padding-left: 14px; position: relative; }
-    ul.clean-list li::before { content: "•"; color: #d4af37; position: absolute; left: 0; }
-
-    /* Fixed Bottom Bar */
-    .bottom-bar {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      height: 62px;
-      z-index: 100;
-      background: #13161c;
-      border-top: 1px solid rgba(255,255,255,0.12);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 16px;
-    }
-
-    .page-counter { font-size: 0.84rem; font-weight: 700; color: #9ca3af; }
-    .nav-btns { display: flex; gap: 8px; }
-
-    .btn-nav {
-      background: #1f242e;
-      color: #f3f4f6;
-      border: 1px solid rgba(255,255,255,0.15);
-      padding: 9px 15px;
-      border-radius: 9px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-nav.next { background: #d4af37; color: #111827; border-color: #d4af37; }
-    .btn-nav:disabled { opacity: 0.35; cursor: not-allowed; }
-
-    @media (max-width: 720px) {
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
-      .tab-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- TOP BAR WITH SYNCED DROPDOWN -->
-  <header class="top-bar">
-    <div class="brand">
-      <div class="dot"></div>
-      <span>Exploring Lembah Bujang</span>
-    </div>
-    <select class="page-select" id="pageJump" onchange="goToPage(this.selectedIndex)" aria-label="Select page">
-      <option value="0">1. Cover Title</option>
-      <option value="1">2. Context &amp; Problem</option>
-      <option value="2">3. Time-Shift VR Demo</option>
-      <option value="3">4. VR Zones Explorer</option>
-      <option value="4">5. 4-Layer Architecture</option>
-      <option value="5">6. Quest 3S Controls</option>
-      <option value="6">7. 20-Week Roadmap</option>
-      <option value="7">8. UAT &amp; References</option>
-    </select>
-  </header>
-
-  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-
-  <!-- PAGES -->
-  <main class="stage">
-
-    <!-- PAGE 1 -->
-    <section class="page active">
-      <span class="eyebrow">SDCZK2993 Academic Project 1 • Interactive VR Proposal</span>
-      <h1>Exploring Lembah Bujang:<br><span>Discovering the Ancient Civilization of Kedah Tua</span></h1>
-      <p class="lead">An interactive standalone Virtual Reality heritage simulation designed for Meta Quest 3S—reconstructing Southeast Asia's earliest maritime entrepot, iron-smelting industry, and sacred architecture.</p>
-
-      <button class="btn-cta" type="button" onclick="goToPage(1)">Start Presentation (Next Page →)</button>
-
-      <div class="grid-2">
-        <div class="card"><div class="badge">PRESENTER</div><p style="color:#f3f4f6;">Muhammad Zulfaqar bin Zainal A'bidin (305741)</p></div>
-        <div class="card"><div class="badge">INSTITUTION</div><p style="color:#f3f4f6;">Universiti Utara Malaysia (UUM)</p></div>
-        <div class="card"><div class="badge">TARGET PLATFORM</div><p style="color:#f3f4f6;">Meta Quest 3S (Standalone VR)</p></div>
-        <div class="card"><div class="badge">DEVELOPMENT STACK</div><p style="color:#f3f4f6;">Unity XR Toolkit &amp; Blender 4.x</p></div>
-      </div>
-    </section>
-
-    <!-- PAGE 2 -->
-    <section class="page">
-      <span class="eyebrow">Page 2 • Historical Significance &amp; Problem Statement</span>
-      <h2>Why Kedah Tua Needs Interactive VR Reconstruction</h2>
-      <p class="lead">Flourishing between the 5th and 14th centuries CE beneath Gunung Jerai, Kedah Tua united sacred temple architecture, iron metallurgy, and maritime trade—yet conventional learning limits student visualization.</p>
-
-      <div class="grid-3">
-        <div class="card">
-          <div class="badge">GAP 01</div>
-          <h3>Fragmented Stone Ruins</h3>
-          <p>Remaining stone foundations at Candi Bukit Batu Pahat and Candi Bendang Dalam make it hard to visualize intact timber superstructures.</p>
-        </div>
-        <div class="card">
-          <div class="badge">GAP 02</div>
-          <h3>Static Museum Displays</h3>
-          <p>Text-heavy panels present archaeological discoveries passively without spatial presence or hands-on artefact inspection.</p>
-        </div>
-        <div class="card">
-          <div class="badge">GAP 03</div>
-          <h3>Disconnected Context</h3>
-          <p>Learners struggle to connect Sungai Batu iron smelting with ancient port trade along the Sungai Merbok estuary.</p>
+        <div class="ts-ctrl">
+          <button class="btn" type="button" onclick="setTS(100)">Ruins</button>
+          <input type="range" min="0" max="100" value="50" id="tsRange" oninput="setTS(this.value)" />
+          <button class="btn" type="button" onclick="setTS(0)">3D View</button>
         </div>
       </div>
-    </section>
-
-    <!-- PAGE 3 -->
-    <section class="page">
-      <span class="eyebrow">Page 3 • Proposed VR Solution (Interactive)</span>
-      <h2>Instant Time-Shift Comparison System</h2>
-      <p class="lead">Drag the slider or tap the buttons below to preview how Meta Quest 3S users switch between modern archaeological ruins and golden-era 3D reconstructions.</p>
-
-      <div class="card" style="border-color: rgba(212,175,55,0.35);">
-        <div class="ts-stage">
-          <div class="ts-layer ts-reconstruct">
-            <span class="ts-tag">Golden-Era 3D Reconstruction (Kedah Tua)</span>
-            <div>
-              <h3>Intact Timber Superstructure &amp; Active Port</h3>
-              <p style="font-size:0.82rem;color:#fef3c7;">Full-scale Blender 3D architecture with tiled roofs, glowing Sungai Batu smelting furnaces, and moored merchant vessels.</p>
-            </div>
-          </div>
-          <div class="ts-layer ts-ruins" id="tsRuins">
-            <span class="ts-tag">Current Archaeological Ruins (Today)</span>
-            <div>
-              <h3>Exposed Stone Plinths &amp; Excavated Foundations</h3>
-              <p style="font-size:0.82rem;color:#e5e7eb;">Accurate spatial layout of preserved granite and laterite remains as documented at Lembah Bujang sites.</p>
-            </div>
-          </div>
-          <div class="ts-line" id="tsLine"></div>
-        </div>
-
-        <div class="ts-controls">
-          <button class="mini-btn" type="button" onclick="setTS(100)">Today's Ruins</button>
-          <input type="range" min="0" max="100" value="50" id="tsSlider" oninput="setTS(this.value)" />
-          <button class="mini-btn" type="button" onclick="setTS(0)">3D Reconstruction</button>
-        </div>
+      <div class="pnav">
+        <button class="btn" type="button" onclick="go(1)">← Previous</button>
+        <button class="btn gold" type="button" onclick="go(3)">Next Page →</button>
       </div>
     </section>
 
     <!-- PAGE 4 -->
     <section class="page">
-      <span class="eyebrow">Page 4 • Virtual Environment Architecture (Interactive)</span>
+      <span class="tag">Page 4 of 8 • Virtual Environment Architecture</span>
       <h2>Central Hub &amp; Three Exploration Zones</h2>
-      <p class="lead">Featuring 9 Discovery Points and 6+ interactive artefacts across one orientation hub and three historical zones. Tap a zone to inspect:</p>
-
-      <div class="tab-grid">
-        <button class="tab-btn active" type="button" onclick="showZone('hub', this)"><strong>Central Hub</strong>Orientation</button>
-        <button class="tab-btn" type="button" onclick="showZone('candi', this)"><strong>Candi Zone</strong>Sites 8 &amp; 50</button>
-        <button class="tab-btn" type="button" onclick="showZone('furnace', this)"><strong>Furnace Zone</strong>Sungai Batu</button>
-        <button class="tab-btn" type="button" onclick="showZone('maritime', this)"><strong>Maritime Hub</strong>Sungai Merbok</button>
+      <p class="lead">Featuring 9 Discovery Points and 6+ interactive artefacts across one orientation hub and three historical zones. Tap a zone:</p>
+      <div class="tabs">
+        <button class="tbtn on" type="button" onclick="pickTab(this,'zBox','Central Hub — Orientation Pavilion &amp; 3D Map','An open-air timber pavilion overlooking Gunung Jerai where users master VR controls and select destinations via an interactive 3D topographic map.')"><strong>Central Hub</strong>Orientation</button>
+        <button class="tbtn" type="button" onclick="pickTab(this,'zBox','Zone 1: Candi Zone — Sites 8 &amp; 50','Reconstructs Candi Bukit Batu Pahat (Site 8) and Candi Bendang Dalam (Site 50) out of 50+ temple sites, contrasting granite bases with intact timber roofs.')"><strong>Candi Zone</strong>Sites 8 &amp; 50</button>
+        <button class="tbtn" type="button" onclick="pickTab(this,'zBox','Zone 2: Furnace Zone — Sungai Batu Iron Industry','Recreates Southeast Asia earliest industrial iron-smelting workshops with clay tuyeres, glowing furnaces, slag mounds, and spatial audio.')"><strong>Furnace Zone</strong>Sungai Batu</button>
+        <button class="tbtn" type="button" onclick="pickTab(this,'zBox','Zone 3: Maritime Hub — Sungai Merbok Port','Depicts riverine wooden jetties where iron ingots were traded for foreign celadon ceramics and glass beads beneath Gunung Jerai.')"><strong>Maritime Hub</strong>Sungai Merbok</button>
       </div>
-
-      <div class="card" id="zoneBox" style="border-color: rgba(212,175,55,0.35);">
-        <h3 style="color:#d4af37;margin-bottom:6px;">Central Hub — Orientation Pavilion &amp; Floating 3D Map</h3>
-        <p style="margin-bottom:8px;">An open-air traditional timber pavilion overlooking Gunung Jerai and the Merbok river valley where users master VR controls before teleporting.</p>
-        <ul class="clean-list">
-          <li>Interactive 3D topographic map with zone selection pins.</li>
-          <li>Guided tutorial for Point-and-Teleport movement and artefact grabbing.</li>
-        </ul>
+      <div class="card" id="zBox" style="border-color:rgba(212,175,55,0.35);">
+        <h3 style="color:#d4af37;margin-bottom:6px;">Central Hub — Orientation Pavilion &amp; 3D Map</h3>
+        <p>An open-air timber pavilion overlooking Gunung Jerai where users master VR controls and select destinations via an interactive 3D topographic map.</p>
+      </div>
+      <div class="pnav">
+        <button class="btn" type="button" onclick="go(2)">← Previous</button>
+        <button class="btn gold" type="button" onclick="go(4)">Next Page →</button>
       </div>
     </section>
 
     <!-- PAGE 5 -->
     <section class="page">
-      <span class="eyebrow">Page 5 • Instructional &amp; UX Design (Interactive)</span>
+      <span class="tag">Page 5 of 8 • Instructional &amp; UX Design</span>
       <h2>4-Layer Information Architecture</h2>
-      <p class="lead">Tap each layer to see how historical information is structured progressively inside the VR headset to avoid cognitive overload:</p>
-
-      <div class="tab-grid">
-        <button class="tab-btn active" type="button" onclick="showLayer(0, this)"><strong>Layer 1</strong>Spatial Context</button>
-        <button class="tab-btn" type="button" onclick="showLayer(1, this)"><strong>Layer 2</strong>Reconstruction</button>
-        <button class="tab-btn" type="button" onclick="showLayer(2, this)"><strong>Layer 3</strong>Artefact Hotspots</button>
-        <button class="tab-btn" type="button" onclick="showLayer(3, this)"><strong>Layer 4</strong>Audio &amp; Quiz</button>
+      <p class="lead">Tap each layer to inspect how historical content is structured progressively inside the headset to avoid cognitive overload:</p>
+      <div class="tabs">
+        <button class="tbtn on" type="button" onclick="pickTab(this,'lBox','Layer 1: Spatial &amp; Environmental Context','Establishes geographical orientation through Gunung Jerai landmarks, river networks, and golden-hour atmospheric lighting.')"><strong>Layer 1</strong>Spatial Context</button>
+        <button class="tbtn" type="button" onclick="pickTab(this,'lBox','Layer 2: Structural Reconstruction','Delivers visual clarity via the Time-Shift comparison between preserved stone bases and 3D timber superstructures.')"><strong>Layer 2</strong>Reconstruction</button>
+        <button class="tbtn" type="button" onclick="pickTab(this,'lBox','Layer 3: Interactive Artefact Hotspots','Allows users to pick up, rotate, and inspect 6+ interactive artefacts (tuyeres, iron blooms, ceramics, reliquaries) up close.')"><strong>Layer 3</strong>Artefact Hotspots</button>
+        <button class="tbtn" type="button" onclick="pickTab(this,'lBox','Layer 4: Audio Narration &amp; Reflection','Provides concise bilingual voiceovers, subtitles, and checkpoint reflection prompts without walls of text.')"><strong>Layer 4</strong>Audio &amp; Quiz</button>
       </div>
-
-      <div class="card" id="layerBox" style="border-color: rgba(212,175,55,0.35);">
+      <div class="card" id="lBox" style="border-color:rgba(212,175,55,0.35);">
         <h3 style="color:#d4af37;margin-bottom:6px;">Layer 1: Spatial &amp; Environmental Context</h3>
-        <p>Establishes geographical orientation through Gunung Jerai landmarks, river networks, and golden-hour atmospheric lighting—helping users understand why Kedah Tua flourished.</p>
+        <p>Establishes geographical orientation through Gunung Jerai landmarks, river networks, and golden-hour atmospheric lighting.</p>
+      </div>
+      <div class="pnav">
+        <button class="btn" type="button" onclick="go(3)">← Previous</button>
+        <button class="btn gold" type="button" onclick="go(5)">Next Page →</button>
       </div>
     </section>
 
     <!-- PAGE 6 -->
     <section class="page">
-      <span class="eyebrow">Page 6 • Hardware &amp; Interaction Design (Interactive)</span>
+      <span class="tag">Page 6 of 8 • Hardware &amp; Interaction Design</span>
       <h2>Meta Quest 3S &amp; Touch Plus Controls</h2>
-      <p class="lead">Tap a controller input below to inspect how users interact comfortably inside the Unity VR simulation:</p>
-
-      <div class="tab-grid">
-        <button class="tab-btn active" type="button" onclick="showCtrl(0, this)"><strong>Thumbstick</strong>Teleportation</button>
-        <button class="tab-btn" type="button" onclick="showCtrl(1, this)"><strong>Grip / Trigger</strong>Grab Artefacts</button>
-        <button class="tab-btn" type="button" onclick="showCtrl(2, this)"><strong>Button A / X</strong>Time-Shift</button>
-        <button class="tab-btn" type="button" onclick="showCtrl(3, this)"><strong>Wrist HUD</strong>Zone Menu</button>
+      <p class="lead">Tap a controller input below to inspect how users navigate comfortably inside the Unity VR simulation:</p>
+      <div class="tabs">
+        <button class="tbtn on" type="button" onclick="pickTab(this,'cBox','Thumbstick — Point-and-Teleport Locomotion','Projects a curved parabolic arc onto walkable terrain with a comfort vignette to prevent VR motion sickness.','#2dd4bf')"><strong>Thumbstick</strong>Teleportation</button>
+        <button class="tbtn" type="button" onclick="pickTab(this,'cBox','Grip &amp; Trigger — Direct Artefact Grabbing','Enables natural hand-pose grabbing of archaeological items across the 9 Discovery Points to inspect details.','#2dd4bf')"><strong>Grip / Trigger</strong>Grab Artefacts</button>
+        <button class="tbtn" type="button" onclick="pickTab(this,'cBox','Button A / X — Instant Time-Shift Toggle','Switches the environment smoothly between modern archaeological ruins and the golden-era 3D reconstruction.','#2dd4bf')"><strong>Button A / X</strong>Time-Shift</button>
+        <button class="tbtn" type="button" onclick="pickTab(this,'cBox','Wrist HUD Menu — Non-Intrusive Navigation','Tilting the left wrist reveals a minimalist floating menu for zone teleportation, subtitles, and BM/EN language toggle.','#2dd4bf')"><strong>Wrist HUD</strong>Zone Menu</button>
       </div>
-
-      <div class="card" id="ctrlBox" style="border-color: rgba(212,175,55,0.35);">
-        <h3 style="color:#2dd4bf;margin-bottom:6px;">Thumbstick — Comfort Point-and-Teleport Locomotion</h3>
-        <p>Projects a curved parabolic arc onto walkable terrain with a subtle comfort vignette during movement to prevent VR motion sickness.</p>
+      <div class="card" id="cBox" style="border-color:rgba(45,212,191,0.35);">
+        <h3 style="color:#2dd4bf;margin-bottom:6px;">Thumbstick — Point-and-Teleport Locomotion</h3>
+        <p>Projects a curved parabolic arc onto walkable terrain with a comfort vignette to prevent VR motion sickness.</p>
+      </div>
+      <div class="pnav">
+        <button class="btn" type="button" onclick="go(4)">← Previous</button>
+        <button class="btn gold" type="button" onclick="go(6)">Next Page →</button>
       </div>
     </section>
 
     <!-- PAGE 7 -->
     <section class="page">
-      <span class="eyebrow">Page 7 • Project Timeline (Interactive)</span>
+      <span class="tag">Page 7 of 8 • Project Timeline</span>
       <h2>20-Week Development Roadmap</h2>
-      <p class="lead">Tap each phase below to inspect key deliverables across the 20-week development cycle:</p>
-
-      <div class="tab-grid">
-        <button class="tab-btn active" type="button" onclick="showPhase(0, this)"><strong>Weeks 1–5</strong>3D Modeling</button>
-        <button class="tab-btn" type="button" onclick="showPhase(1, this)"><strong>Weeks 6–11</strong>Unity VR Build</button>
-        <button class="tab-btn" type="button" onclick="showPhase(2, this)"><strong>Weeks 12–16</strong>Optimization</button>
-        <button class="tab-btn" type="button" onclick="showPhase(3, this)"><strong>Weeks 17–20</strong>UAT &amp; Thesis</button>
+      <p class="lead">Tap each phase below to inspect key milestones across the 20-week development schedule:</p>
+      <div class="tabs">
+        <button class="tbtn on" type="button" onclick="pickTab(this,'pBox','Phase 1 (Weeks 1–5): Archaeological Research &amp; Blender 3D Assets','Reference verification and 3D modeling of Candi Bukit Batu Pahat, Candi Bendang Dalam, Sungai Batu furnaces, and Sungai Merbok jetties.')"><strong>Weeks 1–5</strong>3D Modeling</button>
+        <button class="tbtn" type="button" onclick="pickTab(this,'pBox','Phase 2 (Weeks 6–11): Unity VR Scene &amp; Interaction Integration','Environment assembly in Unity, Point-and-Teleport locomotion, Time-Shift mechanics, and Touch Plus grabbing scripts.')"><strong>Weeks 6–11</strong>Unity VR Build</button>
+        <button class="tbtn" type="button" onclick="pickTab(this,'pBox','Phase 3 (Weeks 12–16): Spatial Audio &amp; Quest 3S Optimization','Bilingual narration, historical ambient audio, frame-rate profiling (72–90 FPS), and Meta Quest 3S APK builds.')"><strong>Weeks 12–16</strong>Optimization</button>
+        <button class="tbtn" type="button" onclick="pickTab(this,'pBox','Phase 4 (Weeks 17–20): User Acceptance Testing (UAT) &amp; Thesis','Hands-on VR evaluation sessions with UUM students, 4-section questionnaire analysis, and final FYP report.')"><strong>Weeks 17–20</strong>UAT &amp; Thesis</button>
       </div>
-
-      <div class="card" id="phaseBox" style="border-color: rgba(212,175,55,0.35);">
+      <div class="card" id="pBox" style="border-color:rgba(212,175,55,0.35);">
         <h3 style="color:#d4af37;margin-bottom:6px;">Phase 1 (Weeks 1–5): Archaeological Research &amp; Blender 3D Assets</h3>
-        <p>Historical reference verification and modular 3D modeling of Candi Bukit Batu Pahat, Candi Bendang Dalam, Sungai Batu smelting furnaces, and Sungai Merbok jetties.</p>
+        <p>Reference verification and 3D modeling of Candi Bukit Batu Pahat, Candi Bendang Dalam, Sungai Batu furnaces, and Sungai Merbok jetties.</p>
+      </div>
+      <div class="pnav">
+        <button class="btn" type="button" onclick="go(5)">← Previous</button>
+        <button class="btn gold" type="button" onclick="go(7)">Next Page →</button>
       </div>
     </section>
 
     <!-- PAGE 8 -->
     <section class="page">
-      <span class="eyebrow">Page 8 • Evaluation &amp; Academic References</span>
-      <h2>UAT Methodology &amp; Key References</h2>
-      <p class="lead">Prototype effectiveness will be evaluated through hands-on Meta Quest 3S testing sessions and a 4-section user questionnaire.</p>
-
-      <div class="grid-2" style="margin-bottom: 16px;">
+      <span class="tag">Page 8 of 8 • Evaluation &amp; References</span>
+      <h2>UAT Methodology &amp; Academic References</h2>
+      <p class="lead">Prototype usability and historical clarity will be evaluated through Meta Quest 3S testing and a 4-section questionnaire.</p>
+      <div class="g2">
         <div class="card">
           <h3>4-Section UAT Instrument</h3>
-          <ul class="clean-list">
+          <ul>
             <li><strong>Section 1:</strong> Participant demographics &amp; VR familiarity.</li>
             <li><strong>Section 2:</strong> Historical clarity via Time-Shift comparison.</li>
             <li><strong>Section 3:</strong> Meta Quest 3S locomotion &amp; UI comfort.</li>
@@ -843,27 +260,19 @@
         </div>
         <div class="card">
           <h3>Key Archaeological References</h3>
-          <ul class="clean-list">
+          <ul>
             <li>Saidin, M. (2012). <em>From Stone Age to Early Civilization in Malaysia</em>. Penerbit USM.</li>
             <li>Nik Hassan Shuhaimi (1998). <em>Early History: The Encyclopedia of Malaysia</em>.</li>
             <li>Jabatan Warisan Negara (JWN). <em>Lembah Bujang Site Reports</em>.</li>
           </ul>
         </div>
       </div>
-
-      <button class="btn-cta" type="button" onclick="goToPage(0)" style="margin-bottom:0;">↺ Back to Page 1</button>
+      <div class="pnav">
+        <button class="btn" type="button" onclick="go(6)">← Previous</button>
+        <button class="btn gold" type="button" onclick="go(0)">↺ Back to Page 1</button>
+      </div>
     </section>
 
   </main>
-
-  <!-- FIXED BOTTOM NAVIGATION -->
-  <footer class="bottom-bar">
-    <div class="page-counter" id="pageCounter">Page 1 of 8</div>
-    <div class="nav-btns">
-      <button class="btn-nav" id="prevBtn" type="button" onclick="goToPage(currentPage - 1)" disabled>← Previous</button>
-      <button class="btn-nav next" id="nextBtn" type="button" onclick="goToPage(currentPage + 1)">Next Page →</button>
-    </div>
-  </footer>
-
 </body>
 </html>
