@@ -485,6 +485,262 @@
           <button class="mini-btn" type="button" onclick="setTS(100)">Today's Ruins</button>
           <input type="range" min="0" max="100" value="50" id="tsSlider" oninput="setTS(this.value)" />
           <button class="mini-btn" type="button" onclick="setTS(0)">3D Reconstruction</button>
+        </d1;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 24px 22px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #d4af37;
+      background: rgba(212,175,55,0.15);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 { font-size: clamp(1.45rem, 3.2vw, 2.3rem); line-height: 1.22; margin-bottom: 10px; }
+    h1 span { color: #d4af37; }
+    h2 { font-size: clamp(1.2rem, 2.4vw, 1.7rem); margin-bottom: 8px; }
+    .lead { color: #9ca3af; font-size: 0.94rem; margin-bottom: 18px; }
+
+    .btn-cta {
+      display: inline-block;
+      background: #d4af37;
+      color: #111827;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 18px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+    .card {
+      background: #1f242e;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 15px;
+    }
+
+    .card h3 { font-size: 0.96rem; margin-bottom: 6px; }
+    .card p { font-size: 0.86rem; color: #9ca3af; }
+
+    .badge {
+      display: inline-block;
+      background: rgba(212,175,55,0.16);
+      color: #d4af37;
+      font-weight: 700;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 5px;
+      margin-bottom: 6px;
+    }
+
+    .tab-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      background: #1f242e;
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #9ca3af;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .tab-btn strong { display: block; color: #f3f4f6; }
+    .tab-btn.active { border-color: #d4af37; background: rgba(212,175,55,0.16); color: #d4af37; }
+    .tab-btn.active strong { color: #d4af37; }
+
+    /* Time-Shift */
+    .ts-stage {
+      position: relative;
+      height: 180px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.12);
+      margin-bottom: 12px;
+    }
+
+    .ts-layer {
+      position: absolute;
+      inset: 0;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ts-reconstruct { background: linear-gradient(135deg, #332612, #162b28); color: #fef3c7; }
+    .ts-ruins { background: linear-gradient(135deg, #1b1e24, #2a2e37); color: #e5e7eb; clip-path: inset(0 50% 0 0); }
+
+    .ts-tag { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; padding: 3px 8px; border-radius: 5px; width: fit-content; }
+    .ts-ruins .ts-tag { background: rgba(255,255,255,0.15); }
+    .ts-reconstruct .ts-tag { background: #d4af37; color: #111827; }
+
+    .ts-line { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #d4af37; pointer-events: none; }
+
+    .ts-controls { display: flex; align-items: center; gap: 8px; }
+    .ts-controls input[type="range"] { flex: 1; height: 32px; accent-color: #d4af37; }
+    .mini-btn { background: #171a21; color: #f3f4f6; border: 1px solid rgba(212,175,55,0.4); padding: 7px 10px; border-radius: 8px; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+
+    ul.clean-list { list-style: none; display: grid; gap: 6px; margin-top: 6px; }
+    ul.clean-list li { font-size: 0.85rem; color: #9ca3af; padding-left: 14px; position: relative; }
+    ul.clean-list li::before { content: "•"; color: #d4af37; position: absolute; left: 0; }
+
+    /* Fixed Bottom Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      height: 62px;
+      z-index: 100;
+      background: #13161c;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+    }
+
+    .page-counter { font-size: 0.84rem; font-weight: 700; color: #9ca3af; }
+    .nav-btns { display: flex; gap: 8px; }
+
+    .btn-nav {
+      background: #1f242e;
+      color: #f3f4f6;
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 9px 15px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-nav.next { background: #d4af37; color: #111827; border-color: #d4af37; }
+    .btn-nav:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    @media (max-width: 720px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .tab-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR WITH SYNCED DROPDOWN -->
+  <header class="top-bar">
+    <div class="brand">
+      <div class="dot"></div>
+      <span>Exploring Lembah Bujang</span>
+    </div>
+    <select class="page-select" id="pageJump" onchange="goToPage(this.selectedIndex)" aria-label="Select page">
+      <option value="0">1. Cover Title</option>
+      <option value="1">2. Context &amp; Problem</option>
+      <option value="2">3. Time-Shift VR Demo</option>
+      <option value="3">4. VR Zones Explorer</option>
+      <option value="4">5. 4-Layer Architecture</option>
+      <option value="5">6. Quest 3S Controls</option>
+      <option value="6">7. 20-Week Roadmap</option>
+      <option value="7">8. UAT &amp; References</option>
+    </select>
+  </header>
+
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+  <!-- PAGES -->
+  <main class="stage">
+
+    <!-- PAGE 1 -->
+    <section class="page active">
+      <span class="eyebrow">SDCZK2993 Academic Project 1 • Interactive VR Proposal</span>
+      <h1>Exploring Lembah Bujang:<br><span>Discovering the Ancient Civilization of Kedah Tua</span></h1>
+      <p class="lead">An interactive standalone Virtual Reality heritage simulation designed for Meta Quest 3S—reconstructing Southeast Asia's earliest maritime entrepot, iron-smelting industry, and sacred architecture.</p>
+
+      <button class="btn-cta" type="button" onclick="goToPage(1)">Start Presentation (Next Page →)</button>
+
+      <div class="grid-2">
+        <div class="card"><div class="badge">PRESENTER</div><p style="color:#f3f4f6;">Muhammad Zulfaqar bin Zainal A'bidin (305741)</p></div>
+        <div class="card"><div class="badge">INSTITUTION</div><p style="color:#f3f4f6;">Universiti Utara Malaysia (UUM)</p></div>
+        <div class="card"><div class="badge">TARGET PLATFORM</div><p style="color:#f3f4f6;">Meta Quest 3S (Standalone VR)</p></div>
+        <div class="card"><div class="badge">DEVELOPMENT STACK</div><p style="color:#f3f4f6;">Unity XR Toolkit &amp; Blender 4.x</p></div>
+      </div>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section class="page">
+      <span class="eyebrow">Page 2 • Historical Significance &amp; Problem Statement</span>
+      <h2>Why Kedah Tua Needs Interactive VR Reconstruction</h2>
+      <p class="lead">Flourishing between the 5th and 14th centuries CE beneath Gunung Jerai, Kedah Tua united sacred temple architecture, iron metallurgy, and maritime trade—yet conventional learning limits student visualization.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="badge">GAP 01</div>
+          <h3>Fragmented Stone Ruins</h3>
+          <p>Remaining stone foundations at Candi Bukit Batu Pahat and Candi Bendang Dalam make it hard to visualize intact timber superstructures.</p>
+        </div>
+        <div class="card">
+          <div class="badge">GAP 02</div>
+          <h3>Static Museum Displays</h3>
+          <p>Text-heavy panels present archaeological discoveries passively without spatial presence or hands-on artefact inspection.</p>
+        </div>
+        <div class="card">
+          <div class="badge">GAP 03</div>
+          <h3>Disconnected Context</h3>
+          <p>Learners struggle to connect Sungai Batu iron smelting with ancient port trade along the Sungai Merbok estuary.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3 -->
+    <section class="page">
+      <span class="eyebrow">Page 3 • Proposed VR Solution (Interactive)</span>
+      <h2>Instant Time-Shift Comparison System</h2>
+      <p class="lead">Drag the slider or tap the buttons below to preview how Meta Quest 3S users switch between modern archaeological ruins and golden-era 3D reconstructions.</p>
+
+      <div class="card" style="border-color: rgba(212,175,55,0.35);">
+        <div class="ts-stage">
+          <div class="ts-layer ts-reconstruct">
+            <span class="ts-tag">Golden-Era 3D Reconstruction (Kedah Tua)</span>
+            <div>
+              <h3>Intact Timber Superstructure &amp; Active Port</h3>
+              <p style="font-size:0.82rem;color:#fef3c7;">Full-scale Blender 3D architecture with tiled roofs, glowing Sungai Batu smelting furnaces, and moored merchant vessels.</p>
+            </div>
+          </div>
+          <div class="ts-layer ts-ruins" id="tsRuins">
+            <span class="ts-tag">Current Archaeological Ruins (Today)</span>
+            <div>
+              <h3>Exposed Stone Plinths &amp; Excavated Foundations</h3>
+              <p style="font-size:0.82rem;color:#e5e7eb;">Accurate spatial layout of preserved granite and laterite remains as documented at Lembah Bujang sites.</p>
+            </div>
+          </div>
+          <div class="ts-line" id="tsLine"></div>
+        </div>
+
+        <div class="ts-controls">
+          <button class="mini-btn" type="button" onclick="setTS(100)">Today's Ruins</button>
+          <input type="range" min="0" max="100" value="50" id="tsSlider" oninput="setTS(this.value)" />
+          <button class="mini-btn" type="button" onclick="setTS(0)">3D Reconstruction</button>
         </div>
       </div>
     </section>
