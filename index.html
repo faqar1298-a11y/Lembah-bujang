@@ -21,18 +21,207 @@
       window.scrollTo(0, 0);
     }
 
+    function selectEvidence(idx, btn) {
+      var all = document.querySelectorAll(".ev-btn");
+      for (var i = 0; i < all.length; i++) all[i].classList.remove("on");
+      if (btn) btn.classList.add("on");
+
+      var cards = document.querySelectorAll(".ev-panel");
+      for (var j = 0; j < cards.length; j++) {
+        cards[j].style.display = (j === idx) ? "grid" : "none";
+      }
+    }
+
     function setTS(v) {
       document.getElementById("tsRange").value = v;
       document.getElementById("tsRuins").style.clipPath = "inset(0 " + (100 - v) + "% 0 0)";
       document.getElementById("tsLine").style.left = v + "%";
     }
 
-    function pickTab(btn, boxId, title, desc, color) {
+    function setTSSite(site, btn) {
+      var all = btn.parentElement.querySelectorAll(".mini-tab");
+      for (var i = 0; i < all.length; i++) all[i].classList.remove("on");
+      btn.classList.add("on");
+
+      var data = {
+        site8: {
+          ruinTitle: "Today: Candi Bukit Batu Pahat (Site 8)",
+          ruinDesc: "In-situ granite stone plinths & terraced pathway beneath Gunung Jerai.",
+          recTitle: "Golden Era: Master Temple Timber Superstructure",
+          recDesc: "Reconstructed multi-tiered timber roof, carved stone pillar bases & sacred courtyard."
+        },
+        site50: {
+          ruinTitle: "Today: Candi Bendang Dalam (Site 50)",
+          ruinDesc: "Three distinct excavated structures built from laterite stone (batu lada).",
+          recTitle: "Golden Era: Tri-Structure Laterite Sanctuary",
+          recDesc: "Complete laterite masonry walls with timber pavilion roof west of Sungai Bujang."
+        },
+        furnace: {
+          ruinTitle: "Today: Sungai Batu & Jeniang Excavation",
+          ruinDesc: "Cylindrical clay smelting furnaces, iron slag mounds & ritual brick monument.",
+          recTitle: "Golden Era: 1st–3rd Century CE Iron Smelting Hub",
+          recDesc: "Active glowing blast furnaces, bellows airflow & production of Iron Ingots (Jongkong Besi)."
+        }
+      };
+      var d = data[site];
+      document.getElementById("tsRuinTitle").textContent = d.ruinTitle;
+      document.getElementById("tsRuinDesc").textContent = d.ruinDesc;
+      document.getElementById("tsRecTitle").textContent = d.recTitle;
+      document.getElementById("tsRecDesc").textContent = d.recDesc;
+    }
+
+    function showIA(nodeKey, el) {
+      var nodes = document.querySelectorAll(".ia-node");
+      for (var i = 0; i < nodes.length; i++) nodes[i].classList.remove("on");
+      if (el) el.classList.add("on");
+
+      var iaData = {
+        hub: {
+          badge: "ENTRY NODE • CENTRAL HUB",
+          title: "Level 1: Orientation Pavilion & Interactive 3D Map",
+          flow: "App Launch → Orientation Pavilion → Touch Plus Tutorial → Select Zone Pin on 3D Map",
+          layers: "Layer 1 (Gunung Jerai & Sungai Merbok Geography) + Onboarding Audio Guide",
+          visual: "Visual Anchor: Open-air timber pavilion with floating topographic map of Lembah Bujang.",
+          desc: "Acts as the central spatial hub. Users master Point-and-Teleport and object grabbing before jumping non-linearly to Candi, Furnace, or Maritime zones."
+        },
+        candi: {
+          badge: "BRANCH 01 • SACRED ARCHITECTURE (SITES 8 & 50)",
+          title: "Zone 1: Candi Zone (3 Discovery Points)",
+          flow: "Central Hub → Candi Bukit Batu Pahat (Site 8) → Candi Bendang Dalam (Site 50) → Laterite Chamber",
+          layers: "Layer 2 (Time-Shift Ruins vs Timber Roof) + Layer 3 (Granite & Laterite Masonry) + Layer 4 (BM/EN Audio)",
+          visual: "Visual Reference: In-situ granite plinths of Site 8 & three laterite (batu lada) structures of Site 50.",
+          desc: "Contrasts two iconic temples out of 50+ Lembah Bujang sites, helping learners visualize intact timber superstructures above excavated stone foundations."
+        },
+        furnace: {
+          badge: "BRANCH 02 • ANCIENT METALLURGY (1ST–3RD CENTURY CE)",
+          title: "Zone 2: Furnace Zone — Sungai Batu & Jeniang (3 Discovery Points)",
+          flow: "Central Hub → Circular Brick Monument → Cylindrical Clay Furnaces → Iron Specimens Tray",
+          layers: "Layer 2 (Active Smelting Reconstruction) + Layer 3 (Iron Ingots, Iron Bloom, Iron Slag & Tuyeres) + Layer 4 (Spatial Audio)",
+          visual: "Visual Reference: Excavated clay smelting furnaces, brick monument & physical Iron Ingots / Bloom / Slag.",
+          desc: "Demonstrates Southeast Asia's earliest industrial iron-smelting technology predating external influence, linking raw ore to exportable iron ingots."
+        },
+        maritime: {
+          badge: "BRANCH 03 • MARITIME ENTREPOT",
+          title: "Zone 3: Maritime Trading Hub — Sungai Merbok (3 Discovery Points)",
+          flow: "Central Hub → Riverine Wooden Jetty → Merchant Vessel Dock → Export Warehouse",
+          layers: "Layer 1 (Gunung Jerai Navigator Landmark) + Layer 3 (Jongkong Besi, Celadon & Glass Beads) + Layer 4 (Reflection Prompt)",
+          visual: "Visual Reference: Sungai Merbok river jetties loading Jongkong Besi (Iron Ingots) onto merchant ships.",
+          desc: "Connects Sungai Batu iron output to international maritime trade along Sungai Merbok, illustrating Kedah Tua's role as a regional entrepot."
+        },
+        layers: {
+          badge: "CONTENT ARCHITECTURE • 4-LAYER PROGRESSIVE UX",
+          title: "4-Layer Progressive Information Visual Stack",
+          flow: "Layer 1: Spatial Terrain → Layer 2: 3D Time-Shift → Layer 3: Grabbable Specimens → Layer 4: Bilingual Audio",
+          layers: "Applied consistently across all 9 Discovery Points and 6+ Interactive Artefacts",
+          visual: "Visual Specimens: Jongkong Besi (Iron Ingots), Besi Kembang (Iron Bloom), Sisa Besi (Iron Slag), Tuyeres & Reliquaries.",
+          desc: "Structures visual and historical data progressively inside the headset so students inspect real archaeological textures before hearing concise narration."
+        }
+      };
+
+      var d = iaData[nodeKey];
+      document.getElementById("iaDetail").innerHTML =
+        "<div class='bdg'>" + d.badge + "</div>" +
+        "<h3 style='color:#d4af37;margin-bottom:6px;'>" + d.title + "</h3>" +
+        "<p style='margin-bottom:10px;'>" + d.desc + "</p>" +
+        "<div class='ia-meta'>" +
+          "<div><strong>Visual Reference:</strong> " + d.visual + "</div>" +
+          "<div><strong>User Navigation Path:</strong> " + d.flow + "</div>" +
+          "<div><strong>Information Layers Active:</strong> " + d.layers + "</div>" +
+        "</div>";
+    }
+
+    function showZone(key, btn) {
       var all = btn.parentElement.querySelectorAll(".tbtn");
       for (var i = 0; i < all.length; i++) all[i].classList.remove("on");
       btn.classList.add("on");
-      document.getElementById(boxId).innerHTML =
-        "<h3 style='color:" + (color || "#d4af37") + ";margin-bottom:6px;'>" + title + "</h3><p>" + desc + "</p>";
+
+      var panels = document.querySelectorAll(".zone-panel");
+      for (var j = 0; j < panels.length; j++) {
+        panels[j].style.display = (panels[j].id === "zp-" + key) ? "grid" : "none";
+      }
+    }
+
+    function showCtrl(key, tabIdx) {
+      var btns = document.querySelectorAll(".cbtn");
+      for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("on", i === tabIdx);
+
+      var spots = document.querySelectorAll(".pad-spot");
+      for (var j = 0; j < spots.length; j++) spots[j].classList.remove("active-spot");
+      var activeSpot = document.getElementById("spot-" + key);
+      if (activeSpot) activeSpot.classList.add("active-spot");
+
+      var ctrls = {
+        thumb: {
+          hand: "LEFT & RIGHT THUMBSTICKS • LOCOMOTION",
+          title: "Point-and-Teleport Arc (Left) & 30° Snap Turn (Right)",
+          input: "Push Left Thumbstick forward to aim a parabolic teleport ray and release to jump. Flick Right Thumbstick left/right for 30° comfort snap turns.",
+          feedback: "Unity XR Ray Interactor renders a glowing gold arc on valid ground with a peripheral comfort vignette and soft footstep audio.",
+          purpose: "Eliminates continuous-motion VR cybersickness while letting students traverse Candi courtyards and Sungai Batu excavation pits effortlessly.",
+          simTitle: "LIVE PREVIEW: Teleportation Arc Active",
+          simText: "Left Stick: Aiming at Candi Bukit Batu Pahat Site 8 (6.5m) • Right Stick: 30° Comfort Snap Turn • Motion Sickness: Minimal"
+        },
+        grab: {
+          hand: "INNER GRIP & INDEX TRIGGER • TACTILE INTERACTION",
+          title: "Direct Physics Grab & 360° Specimen Inspection",
+          input: "Reach either hand toward a highlighted artefact and squeeze the inner white Grip button (or Index Trigger) to pick up and rotate freely.",
+          feedback: "Artefact snaps naturally to the virtual hand pose with a controller haptic pulse and floating 3D metallurgical/archaeological label.",
+          purpose: "Lets students inspect real specimen textures—Jongkong Besi (Iron Ingots), Besi Kembang (Iron Bloom), Sisa Besi (Iron Slag), and clay tuyeres.",
+          simTitle: "LIVE PREVIEW: Inspecting Besi Kembang (Iron Bloom)",
+          simText: "Specimen Held: Besi Kembang (Iron Bloom) • Origin: Sungai Batu (1st–3rd C. CE) • Haptic Pulse: Triggered"
+        },
+        ax: {
+          hand: "PRIMARY BUTTONS (A / X) • TIME-SHIFT TOGGLE",
+          title: "Instant Archaeological Ruins ↔ 3D Reconstruction",
+          input: "Press Button A (Right Controller) or Button X (Left Controller) at any Discovery Point to switch historical eras instantaneously.",
+          feedback: "Triggers a smooth architectural dissolve shader accompanied by an atmospheric chime—morphing laterite/granite ruins into full timber structures.",
+          purpose: "Directly bridges modern archaeological remains (Site 8 & Site 50) with intact Kedah Tua architecture.",
+          simTitle: "LIVE PREVIEW: Time-Shift Activated (Golden Era)",
+          simText: "Button A/X Pressed: Candi Bendang Dalam (Site 50) Full Timber Roof & Sanctuary • Ambient Audio: Active"
+        },
+        by: {
+          hand: "SECONDARY BUTTONS (B / Y) • DISCOVERY AUDIO & PINS",
+          title: "Bilingual Voiceover Narration & Hotspot Labels",
+          input: "Press Button B (Right Controller) or Button Y (Left Controller) to replay audio narration or toggle floating architectural callout pins.",
+          feedback: "Plays concise BM/EN voiceover narration with synchronized subtitles anchored comfortably below eye level.",
+          purpose: "Supports self-paced learning at all 9 Discovery Points without cluttering the 3D historical environment with walls of text.",
+          simTitle: "LIVE PREVIEW: Discovery Point Narration Playing",
+          simText: "Button B/Y Pressed: Playing Audio Guide (Sungai Batu Brick Monument) • Subtitles: ON • Callout Pins: Visible"
+        },
+        menu: {
+          hand: "LEFT MENU BUTTON (≡) & WRIST HUD • NAVIGATION",
+          title: "System Wrist HUD, Zone Jump & Language Switch",
+          input: "Press the flat Menu button (≡) on the Left Touch Plus controller—or tilt your left wrist inward—to open the floating HUD menu.",
+          feedback: "Summons a minimalist holographic menu showing Discovery Point progress (e.g., 5/9), instant zone teleport buttons, and BM/EN toggle.",
+          purpose: "Gives learners complete control over non-linear exploration across Central Hub, Candi, Furnace, and Maritime zones.",
+          simTitle: "LIVE PREVIEW: Left Menu (≡) Wrist HUD Open",
+          simText: "Progress: 5 / 9 Discovery Points • Language: EN / BM • Quick Teleport: [Central Hub] [Candi] [Furnace] [Maritime]"
+        }
+      };
+
+      var c = ctrls[key];
+      document.getElementById("ctrlDetail").innerHTML =
+        "<div class='bdg' style='background:rgba(45,212,191,0.16);color:#2dd4bf;'>" + c.hand + "</div>" +
+        "<h3 style='color:#2dd4bf;margin-bottom:8px;'>" + c.title + "</h3>" +
+        "<div class='ctrl-grid'>" +
+          "<div class='c-item'><strong>1. User Action:</strong> " + c.input + "</div>" +
+          "<div class='c-item'><strong>2. Unity XR Feedback:</strong> " + c.feedback + "</div>" +
+          "<div class='c-item'><strong>3. Learning Value:</strong> " + c.purpose + "</div>" +
+        "</div>" +
+        "<div class='sim-banner'><strong>" + c.simTitle + "</strong><span>" + c.simText + "</span></div>";
+    }
+
+    function showPhase(idx, btn) {
+      var all = btn.parentElement.querySelectorAll(".tbtn");
+      for (var i = 0; i < all.length; i++) all[i].classList.remove("on");
+      btn.classList.add("on");
+      var phases = [
+        { t: "Phase 1 (Weeks 1–5): Archaeological Research & Blender 3D Assets", d: "Reference verification from Site 8, Site 50 & Sungai Batu excavation reports, followed by modular Blender 4.x modeling of candis, furnaces, and jetties." },
+        { t: "Phase 2 (Weeks 6–11): Unity VR Scene & Interaction Integration", d: "Environment assembly in Unity, Point-and-Teleport locomotion, Time-Shift shader mechanics, and Touch Plus grabbing for Iron Ingots, Bloom & Slag." },
+        { t: "Phase 3 (Weeks 12–16): Spatial Audio & Quest 3S Optimization", d: "Bilingual narration, historical ambient audio, frame-rate profiling (72–90 FPS), and Meta Quest 3S APK builds." },
+        { t: "Phase 4 (Weeks 17–20): User Acceptance Testing (UAT) & Thesis", d: "Hands-on VR evaluation sessions with UUM students, 4-section questionnaire analysis, and final FYP report." }
+      ];
+      document.getElementById("pBox").innerHTML =
+        "<h3 style='color:#d4af37;margin-bottom:6px;'>" + phases[idx].t + "</h3><p>" + phases[idx].d + "</p>";
     }
   </script>
   <style>
@@ -41,10 +230,10 @@
     .top { position: sticky; top: 0; z-index: 20; background: #13161c; border-bottom: 1px solid rgba(255,255,255,0.1); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.88rem; }
     .dot { width: 9px; height: 9px; border-radius: 50%; background: #d4af37; flex-shrink: 0; }
-    select { background: #1f242e; color: #d4af37; border: 1px solid rgba(212,175,55,0.5); padding: 7px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; max-width: 195px; }
+    select { background: #1f242e; color: #d4af37; border: 1px solid rgba(212,175,55,0.5); padding: 7px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; max-width: 210px; }
     .bar { height: 3px; background: rgba(255,255,255,0.08); }
     .prog { height: 100%; width: 12.5%; background: linear-gradient(90deg, #d4af37, #2dd4bf); transition: width 0.25s; }
-    .wrap { max-width: 920px; margin: 0 auto; padding: 16px 14px 36px; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 16px 14px 36px; }
     .page { display: none; background: #171a21; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 24px 20px; box-shadow: 0 14px 36px rgba(0,0,0,0.45); }
     .tag { display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #d4af37; background: rgba(212,175,55,0.15); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
     h1 { font-size: clamp(1.45rem, 3.2vw, 2.2rem); line-height: 1.22; margin-bottom: 10px; }
@@ -54,225 +243,41 @@
     .g2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .card { background: #1f242e; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 14px; }
-    .card h3 { font-size: 0.95rem; margin-bottom: 5px; }
+    .card h3 { font-size: 0.96rem; margin-bottom: 5px; }
     .card p { font-size: 0.85rem; color: #9ca3af; }
-    .bdg { display: inline-block; background: rgba(212,175,55,0.16); color: #d4af37; font-weight: 700; font-size: 0.7rem; padding: 2px 7px; border-radius: 5px; margin-bottom: 5px; }
+    .bdg { display: inline-block; background: rgba(212,175,55,0.16); color: #d4af37; font-weight: 700; font-size: 0.7rem; padding: 2px 8px; border-radius: 5px; margin-bottom: 6px; }
     .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
-    .tbtn { background: #1f242e; border: 1px solid rgba(255,255,255,0.1); color: #9ca3af; padding: 9px; border-radius: 10px; font-size: 0.78rem; text-align: left; cursor: pointer; }
-    .tbtn strong { display: block; color: #f3f4f6; }
-    .tbtn.on { border-color: #d4af37; background: rgba(212,175,55,0.16); color: #d4af37; }
-    .tbtn.on strong { color: #d4af37; }
-    .ts-box { position: relative; height: 170px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); margin-bottom: 12px; }
-    .ts-l { position: absolute; inset: 0; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
-    .ts-rec { background: linear-gradient(135deg, #332612, #162b28); color: #fef3c7; }
-    .ts-rui { background: linear-gradient(135deg, #1b1e24, #2a2e37); color: #e5e7eb; clip-path: inset(0 50% 0 0); }
-    .ts-line { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #d4af37; }
-    .ts-ctrl { display: flex; align-items: center; gap: 8px; }
-    .ts-ctrl input { flex: 1; height: 30px; accent-color: #d4af37; }
-    .pnav { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08); }
-    .btn { background: #1f242e; color: #f3f4f6; border: 1px solid rgba(255,255,255,0.15); padding: 10px 16px; border-radius: 10px; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
-    .btn.gold { background: #d4af37; color: #111827; border-color: #d4af37; }
-    ul { list-style: none; display: grid; gap: 5px; margin-top: 6px; }
-    li { font-size: 0.84rem; color: #9ca3af; padding-left: 13px; position: relative; }
-    li::before { content: "•"; color: #d4af37; position: absolute; left: 0; }
-    @media (max-width: 720px) { .g2, .g3 { grid-template-columns: 1fr; } .tabs { grid-template-columns: repeat(2, 1fr); } }
-  </style>
-</head>
-<body>
+    .tabs-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-bottom: 12px; }
+    .tbtn, .cbtn, .ev-btn { background: #1f242e; border: 1px solid rgba(255,255,255,0.1); color: #9ca3af; padding: 9px 9px; border-radius: 10px; font-size: 0.76rem; text-align: left; cursor: pointer; }
+    .tbtn strong, .cbtn strong, .ev-btn strong { display: block; color: #f3f4f6; font-size: 0.8rem; }
+    .tbtn.on, .ev-btn.on { border-color: #d4af37; background: rgba(212,175,55,0.16); color: #d4af37; }
+    .tbtn.on strong, .ev-btn.on strong { color: #d4af37; }
+    .cbtn.on { border-color: #2dd4bf; background: rgba(45,212,191,0.15); color: #2dd4bf; }
+    .cbtn.on strong { color: #2dd4bf; }
 
-  <header class="top">
-    <div class="brand"><div class="dot"></div><span>Exploring Lembah Bujang</span></div>
-    <select id="pageJump" onchange="go(this.selectedIndex)">
-      <option>1. Cover Title</option>
-      <option>2. Context &amp; Problem</option>
-      <option>3. Time-Shift Demo</option>
-      <option>4. VR Zones Explorer</option>
-      <option>5. 4-Layer Architecture</option>
-      <option>6. Quest 3S Controls</option>
-      <option>7. 20-Week Roadmap</option>
-      <option>8. UAT &amp; References</option>
-    </select>
-  </header>
-  <div class="bar"><div class="prog" id="prog"></div></div>
+    /* Visual Evidence & Zone Cards */
+    .ev-panel, .zone-panel { display: grid; grid-template-columns: 270px 1fr; gap: 14px; align-items: center; background: #1f242e; border: 1px solid rgba(212,175,55,0.35); border-radius: 12px; padding: 14px; }
+    .vis-frame { position: relative; width: 100%; height: 175px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); background: #13161c; display: flex; align-items: center; justify-content: center; }
+    .vis-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
+    .vis-cap { position: absolute; bottom: 0; left: 0; right: 0; z-index: 3; background: linear-gradient(transparent, rgba(0,0,0,0.85)); color: #f3f4f6; font-size: 0.7rem; font-weight: 700; padding: 14px 8px 6px; }
 
-  <main class="wrap">
+    /* IA Tree Diagram */
+    .ia-diagram { background: #13161c; border: 1px solid rgba(212,175,55,0.25); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .ia-root { display: flex; justify-content: center; margin-bottom: 10px; }
+    .ia-branches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .ia-footer-node { display: flex; justify-content: center; }
+    .ia-node { background: #1f242e; border: 1px solid rgba(255,255,255,0.14); color: #e5e7eb; padding: 9px 12px; border-radius: 10px; font-size: 0.78rem; text-align: center; cursor: pointer; width: 100%; }
+    .ia-node strong { display: block; font-size: 0.82rem; color: #f3f4f6; }
+    .ia-node.on { border-color: #d4af37; background: rgba(212,175,55,0.18); }
+    .ia-node.on strong { color: #d4af37; }
+    .ia-meta { display: grid; gap: 6px; font-size: 0.82rem; color: #d1d5db; background: #171a21; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06); }
+    .ia-meta strong { color: #2dd4bf; }
 
-    <!-- PAGE 1 -->
-    <section class="page" style="display:block;">
-      <span class="tag">Page 1 of 8 • SDCZK2993 Academic Project 1</span>
-      <h1>Exploring Lembah Bujang:<br><span>Discovering the Ancient Civilization of Kedah Tua</span></h1>
-      <p class="lead">An interactive standalone Virtual Reality heritage simulation for Meta Quest 3S—reconstructing Southeast Asia's earliest maritime entrepot, iron-smelting industry, and sacred architecture.</p>
-      <div class="g2">
-        <div class="card"><div class="bdg">PRESENTER</div><p style="color:#f3f4f6;">Muhammad Zulfaqar bin Zainal A'bidin (305741)</p></div>
-        <div class="card"><div class="bdg">INSTITUTION</div><p style="color:#f3f4f6;">Universiti Utara Malaysia (UUM)</p></div>
-        <div class="card"><div class="bdg">PLATFORM</div><p style="color:#f3f4f6;">Meta Quest 3S (Standalone VR)</p></div>
-        <div class="card"><div class="bdg">TOOLCHAIN</div><p style="color:#f3f4f6;">Unity XR Toolkit &amp; Blender 4.x</p></div>
-      </div>
-      <div class="pnav">
-        <span style="font-size:0.8rem;color:#9ca3af;">Page 1 / 8</span>
-        <button class="btn gold" type="button" onclick="go(1)">Start Presentation (Next Page →)</button>
-      </div>
-    </section>
-
-    <!-- PAGE 2 -->
-    <section class="page">
-      <span class="tag">Page 2 of 8 • Context &amp; Problem Statement</span>
-      <h2>Why Kedah Tua Needs Interactive VR Reconstruction</h2>
-      <p class="lead">Flourishing from the 5th–14th century CE beneath Gunung Jerai, Kedah Tua united sacred temple architecture, iron metallurgy, and maritime trade—yet static displays limit visualization.</p>
-      <div class="g3">
-        <div class="card"><div class="bdg">GAP 01</div><h3>Fragmented Ruins</h3><p>Remaining stone plinths at Candi Bukit Batu Pahat and Candi Bendang Dalam make intact timber roofs hard to imagine.</p></div>
-        <div class="card"><div class="bdg">GAP 02</div><h3>Passive Displays</h3><p>Text-heavy museum panels lack spatial presence and hands-on artefact inspection for students.</p></div>
-        <div class="card"><div class="bdg">GAP 03</div><h3>Disconnected Sites</h3><p>Visitors rarely see how Sungai Batu iron smelting directly powered trade along Sungai Merbok.</p></div>
-      </div>
-      <div class="pnav">
-        <button class="btn" type="button" onclick="go(0)">← Previous</button>
-        <button class="btn gold" type="button" onclick="go(2)">Next Page →</button>
-      </div>
-    </section>
-
-    <!-- PAGE 3 -->
-    <section class="page">
-      <span class="tag">Page 3 of 8 • Proposed VR Solution</span>
-      <h2>Instant Time-Shift Comparison System</h2>
-      <p class="lead">Drag the slider or tap the buttons below to compare modern archaeological ruins with golden-era 3D reconstructions.</p>
-      <div class="card" style="border-color:rgba(212,175,55,0.35);">
-        <div class="ts-box">
-          <div class="ts-l ts-rec">
-            <span class="bdg" style="background:#d4af37;color:#111827;">3D RECONSTRUCTION (KEDAH TUA)</span>
-            <div><h3>Intact Timber Superstructure &amp; Active Port</h3><p style="color:#fef3c7;">Full-scale Blender 3D architecture with tiled roofs, glowing Sungai Batu furnaces, and moored ships.</p></div>
-          </div>
-          <div class="ts-l ts-rui" id="tsRuins">
-            <span class="bdg">ARCHAEOLOGICAL RUINS (TODAY)</span>
-            <div><h3>Exposed Stone Plinths &amp; Foundations</h3><p style="color:#e5e7eb;">Accurate spatial layout of preserved granite and laterite remains at Lembah Bujang.</p></div>
-          </div>
-          <div class="ts-line" id="tsLine"></div>
-        </div>
-        <div class="ts-ctrl">
-          <button class="btn" type="button" onclick="setTS(100)">Ruins</button>
-          <input type="range" min="0" max="100" value="50" id="tsRange" oninput="setTS(this.value)" />
-          <button class="btn" type="button" onclick="setTS(0)">3D View</button>
-        </div>
-      </div>
-      <div class="pnav">
-        <button class="btn" type="button" onclick="go(1)">← Previous</button>
-        <button class="btn gold" type="button" onclick="go(3)">Next Page →</button>
-      </div>
-    </section>
-
-    <!-- PAGE 4 -->
-    <section class="page">
-      <span class="tag">Page 4 of 8 • Virtual Environment Architecture</span>
-      <h2>Central Hub &amp; Three Exploration Zones</h2>
-      <p class="lead">Featuring 9 Discovery Points and 6+ interactive artefacts across one orientation hub and three historical zones. Tap a zone:</p>
-      <div class="tabs">
-        <button class="tbtn on" type="button" onclick="pickTab(this,'zBox','Central Hub — Orientation Pavilion &amp; 3D Map','An open-air timber pavilion overlooking Gunung Jerai where users master VR controls and select destinations via an interactive 3D topographic map.')"><strong>Central Hub</strong>Orientation</button>
-        <button class="tbtn" type="button" onclick="pickTab(this,'zBox','Zone 1: Candi Zone — Sites 8 &amp; 50','Reconstructs Candi Bukit Batu Pahat (Site 8) and Candi Bendang Dalam (Site 50) out of 50+ temple sites, contrasting granite bases with intact timber roofs.')"><strong>Candi Zone</strong>Sites 8 &amp; 50</button>
-        <button class="tbtn" type="button" onclick="pickTab(this,'zBox','Zone 2: Furnace Zone — Sungai Batu Iron Industry','Recreates Southeast Asia earliest industrial iron-smelting workshops with clay tuyeres, glowing furnaces, slag mounds, and spatial audio.')"><strong>Furnace Zone</strong>Sungai Batu</button>
-        <button class="tbtn" type="button" onclick="pickTab(this,'zBox','Zone 3: Maritime Hub — Sungai Merbok Port','Depicts riverine wooden jetties where iron ingots were traded for foreign celadon ceramics and glass beads beneath Gunung Jerai.')"><strong>Maritime Hub</strong>Sungai Merbok</button>
-      </div>
-      <div class="card" id="zBox" style="border-color:rgba(212,175,55,0.35);">
-        <h3 style="color:#d4af37;margin-bottom:6px;">Central Hub — Orientation Pavilion &amp; 3D Map</h3>
-        <p>An open-air timber pavilion overlooking Gunung Jerai where users master VR controls and select destinations via an interactive 3D topographic map.</p>
-      </div>
-      <div class="pnav">
-        <button class="btn" type="button" onclick="go(2)">← Previous</button>
-        <button class="btn gold" type="button" onclick="go(4)">Next Page →</button>
-      </div>
-    </section>
-
-    <!-- PAGE 5 -->
-    <section class="page">
-      <span class="tag">Page 5 of 8 • Instructional &amp; UX Design</span>
-      <h2>4-Layer Information Architecture</h2>
-      <p class="lead">Tap each layer to inspect how historical content is structured progressively inside the headset to avoid cognitive overload:</p>
-      <div class="tabs">
-        <button class="tbtn on" type="button" onclick="pickTab(this,'lBox','Layer 1: Spatial &amp; Environmental Context','Establishes geographical orientation through Gunung Jerai landmarks, river networks, and golden-hour atmospheric lighting.')"><strong>Layer 1</strong>Spatial Context</button>
-        <button class="tbtn" type="button" onclick="pickTab(this,'lBox','Layer 2: Structural Reconstruction','Delivers visual clarity via the Time-Shift comparison between preserved stone bases and 3D timber superstructures.')"><strong>Layer 2</strong>Reconstruction</button>
-        <button class="tbtn" type="button" onclick="pickTab(this,'lBox','Layer 3: Interactive Artefact Hotspots','Allows users to pick up, rotate, and inspect 6+ interactive artefacts (tuyeres, iron blooms, ceramics, reliquaries) up close.')"><strong>Layer 3</strong>Artefact Hotspots</button>
-        <button class="tbtn" type="button" onclick="pickTab(this,'lBox','Layer 4: Audio Narration &amp; Reflection','Provides concise bilingual voiceovers, subtitles, and checkpoint reflection prompts without walls of text.')"><strong>Layer 4</strong>Audio &amp; Quiz</button>
-      </div>
-      <div class="card" id="lBox" style="border-color:rgba(212,175,55,0.35);">
-        <h3 style="color:#d4af37;margin-bottom:6px;">Layer 1: Spatial &amp; Environmental Context</h3>
-        <p>Establishes geographical orientation through Gunung Jerai landmarks, river networks, and golden-hour atmospheric lighting.</p>
-      </div>
-      <div class="pnav">
-        <button class="btn" type="button" onclick="go(3)">← Previous</button>
-        <button class="btn gold" type="button" onclick="go(5)">Next Page →</button>
-      </div>
-    </section>
-
-    <!-- PAGE 6 -->
-    <section class="page">
-      <span class="tag">Page 6 of 8 • Hardware &amp; Interaction Design</span>
-      <h2>Meta Quest 3S &amp; Touch Plus Controls</h2>
-      <p class="lead">Tap a controller input below to inspect how users navigate comfortably inside the Unity VR simulation:</p>
-      <div class="tabs">
-        <button class="tbtn on" type="button" onclick="pickTab(this,'cBox','Thumbstick — Point-and-Teleport Locomotion','Projects a curved parabolic arc onto walkable terrain with a comfort vignette to prevent VR motion sickness.','#2dd4bf')"><strong>Thumbstick</strong>Teleportation</button>
-        <button class="tbtn" type="button" onclick="pickTab(this,'cBox','Grip &amp; Trigger — Direct Artefact Grabbing','Enables natural hand-pose grabbing of archaeological items across the 9 Discovery Points to inspect details.','#2dd4bf')"><strong>Grip / Trigger</strong>Grab Artefacts</button>
-        <button class="tbtn" type="button" onclick="pickTab(this,'cBox','Button A / X — Instant Time-Shift Toggle','Switches the environment smoothly between modern archaeological ruins and the golden-era 3D reconstruction.','#2dd4bf')"><strong>Button A / X</strong>Time-Shift</button>
-        <button class="tbtn" type="button" onclick="pickTab(this,'cBox','Wrist HUD Menu — Non-Intrusive Navigation','Tilting the left wrist reveals a minimalist floating menu for zone teleportation, subtitles, and BM/EN language toggle.','#2dd4bf')"><strong>Wrist HUD</strong>Zone Menu</button>
-      </div>
-      <div class="card" id="cBox" style="border-color:rgba(45,212,191,0.35);">
-        <h3 style="color:#2dd4bf;margin-bottom:6px;">Thumbstick — Point-and-Teleport Locomotion</h3>
-        <p>Projects a curved parabolic arc onto walkable terrain with a comfort vignette to prevent VR motion sickness.</p>
-      </div>
-      <div class="pnav">
-        <button class="btn" type="button" onclick="go(4)">← Previous</button>
-        <button class="btn gold" type="button" onclick="go(6)">Next Page →</button>
-      </div>
-    </section>
-
-    <!-- PAGE 7 -->
-    <section class="page">
-      <span class="tag">Page 7 of 8 • Project Timeline</span>
-      <h2>20-Week Development Roadmap</h2>
-      <p class="lead">Tap each phase below to inspect key milestones across the 20-week development schedule:</p>
-      <div class="tabs">
-        <button class="tbtn on" type="button" onclick="pickTab(this,'pBox','Phase 1 (Weeks 1–5): Archaeological Research &amp; Blender 3D Assets','Reference verification and 3D modeling of Candi Bukit Batu Pahat, Candi Bendang Dalam, Sungai Batu furnaces, and Sungai Merbok jetties.')"><strong>Weeks 1–5</strong>3D Modeling</button>
-        <button class="tbtn" type="button" onclick="pickTab(this,'pBox','Phase 2 (Weeks 6–11): Unity VR Scene &amp; Interaction Integration','Environment assembly in Unity, Point-and-Teleport locomotion, Time-Shift mechanics, and Touch Plus grabbing scripts.')"><strong>Weeks 6–11</strong>Unity VR Build</button>
-        <button class="tbtn" type="button" onclick="pickTab(this,'pBox','Phase 3 (Weeks 12–16): Spatial Audio &amp; Quest 3S Optimization','Bilingual narration, historical ambient audio, frame-rate profiling (72–90 FPS), and Meta Quest 3S APK builds.')"><strong>Weeks 12–16</strong>Optimization</button>
-        <button class="tbtn" type="button" onclick="pickTab(this,'pBox','Phase 4 (Weeks 17–20): User Acceptance Testing (UAT) &amp; Thesis','Hands-on VR evaluation sessions with UUM students, 4-section questionnaire analysis, and final FYP report.')"><strong>Weeks 17–20</strong>UAT &amp; Thesis</button>
-      </div>
-      <div class="card" id="pBox" style="border-color:rgba(212,175,55,0.35);">
-        <h3 style="color:#d4af37;margin-bottom:6px;">Phase 1 (Weeks 1–5): Archaeological Research &amp; Blender 3D Assets</h3>
-        <p>Reference verification and 3D modeling of Candi Bukit Batu Pahat, Candi Bendang Dalam, Sungai Batu furnaces, and Sungai Merbok jetties.</p>
-      </div>
-      <div class="pnav">
-        <button class="btn" type="button" onclick="go(5)">← Previous</button>
-        <button class="btn gold" type="button" onclick="go(7)">Next Page →</button>
-      </div>
-    </section>
-
-    <!-- PAGE 8 -->
-    <section class="page">
-      <span class="tag">Page 8 of 8 • Evaluation &amp; References</span>
-      <h2>UAT Methodology &amp; Academic References</h2>
-      <p class="lead">Prototype usability and historical clarity will be evaluated through Meta Quest 3S testing and a 4-section questionnaire.</p>
-      <div class="g2">
-        <div class="card">
-          <h3>4-Section UAT Instrument</h3>
-          <ul>
-            <li><strong>Section 1:</strong> Participant demographics &amp; VR familiarity.</li>
-            <li><strong>Section 2:</strong> Historical clarity via Time-Shift comparison.</li>
-            <li><strong>Section 3:</strong> Meta Quest 3S locomotion &amp; UI comfort.</li>
-            <li><strong>Section 4:</strong> Perceived learning impact vs static displays.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Key Archaeological References</h3>
-          <ul>
-            <li>Saidin, M. (2012). <em>From Stone Age to Early Civilization in Malaysia</em>. Penerbit USM.</li>
-            <li>Nik Hassan Shuhaimi (1998). <em>Early History: The Encyclopedia of Malaysia</em>.</li>
-            <li>Jabatan Warisan Negara (JWN). <em>Lembah Bujang Site Reports</em>.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="pnav">
-        <button class="btn" type="button" onclick="go(6)">← Previous</button>
-        <button class="btn gold" type="button" onclick="go(0)">↺ Back to Page 1</button>
-      </div>
-    </section>
-
-  </main>
-</body>
-</html>
+    /* Dual Touch Plus Controller Visual */
+    .ctrl-wrap { display: grid; grid-template-columns: 310px 1fr; gap: 12px; align-items: stretch; }
+    .pad-box { background: radial-gradient(circle at center, #252932 0%, #13161c 100%); border: 1px solid rgba(45,212,191,0.28); border-radius: 12px; padding: 12px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .pad-spot { cursor: pointer; }
+    .pad-spot.active-spot .hl-ring { stroke: #2dd4bf !important; stroke-width: 2.5 !important; fill: rgba(45, 212, 191, 0.28) !important; }
+    .pad-spot.active-spot .grip-btn { fill: #2dd4bf !important; stroke: #ffffff !important; }
+    .ctrl-grid { display: grid; gap: 7px; margin-bottom: 10px; }
+    .c-item { fo
