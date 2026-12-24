@@ -280,4 +280,113 @@
     .pad-spot.active-spot .hl-ring { stroke: #2dd4bf !important; stroke-width: 2.5 !important; fill: rgba(45, 212, 191, 0.28) !important; }
     .pad-spot.active-spot .grip-btn { fill: #2dd4bf !important; stroke: #ffffff !important; }
     .ctrl-grid { display: grid; gap: 7px; margin-bottom: 10px; }
+    .c-item { fochaeological Ruins ↔ 3D Reconstruction",
+          input: "Press Button A (Right Controller) or Button X (Left Controller) at any Discovery Point to switch historical eras instantaneously.",
+          feedback: "Triggers a smooth architectural dissolve shader accompanied by an atmospheric chime—morphing laterite/granite ruins into full timber structures.",
+          purpose: "Directly bridges modern archaeological remains (Site 8 & Site 50) with intact Kedah Tua architecture.",
+          simTitle: "LIVE PREVIEW: Time-Shift Activated (Golden Era)",
+          simText: "Button A/X Pressed: Candi Bendang Dalam (Site 50) Full Timber Roof & Sanctuary • Ambient Audio: Active"
+        },
+        by: {
+          hand: "SECONDARY BUTTONS (B / Y) • DISCOVERY AUDIO & PINS",
+          title: "Bilingual Voiceover Narration & Hotspot Labels",
+          input: "Press Button B (Right Controller) or Button Y (Left Controller) to replay audio narration or toggle floating architectural callout pins.",
+          feedback: "Plays concise BM/EN voiceover narration with synchronized subtitles anchored comfortably below eye level.",
+          purpose: "Supports self-paced learning at all 9 Discovery Points without cluttering the 3D historical environment with walls of text.",
+          simTitle: "LIVE PREVIEW: Discovery Point Narration Playing",
+          simText: "Button B/Y Pressed: Playing Audio Guide (Sungai Batu Brick Monument) • Subtitles: ON • Callout Pins: Visible"
+        },
+        menu: {
+          hand: "LEFT MENU BUTTON (≡) & WRIST HUD • NAVIGATION",
+          title: "System Wrist HUD, Zone Jump & Language Switch",
+          input: "Press the flat Menu button (≡) on the Left Touch Plus controller—or tilt your left wrist inward—to open the floating HUD menu.",
+          feedback: "Summons a minimalist holographic menu showing Discovery Point progress (e.g., 5/9), instant zone teleport buttons, and BM/EN toggle.",
+          purpose: "Gives learners complete control over non-linear exploration across Central Hub, Candi, Furnace, and Maritime zones.",
+          simTitle: "LIVE PREVIEW: Left Menu (≡) Wrist HUD Open",
+          simText: "Progress: 5 / 9 Discovery Points • Language: EN / BM • Quick Teleport: [Central Hub] [Candi] [Furnace] [Maritime]"
+        }
+      };
+
+      var c = ctrls[key];
+      document.getElementById("ctrlDetail").innerHTML =
+        "<div class='bdg' style='background:rgba(45,212,191,0.16);color:#2dd4bf;'>" + c.hand + "</div>" +
+        "<h3 style='color:#2dd4bf;margin-bottom:8px;'>" + c.title + "</h3>" +
+        "<div class='ctrl-grid'>" +
+          "<div class='c-item'><strong>1. User Action:</strong> " + c.input + "</div>" +
+          "<div class='c-item'><strong>2. Unity XR Feedback:</strong> " + c.feedback + "</div>" +
+          "<div class='c-item'><strong>3. Learning Value:</strong> " + c.purpose + "</div>" +
+        "</div>" +
+        "<div class='sim-banner'><strong>" + c.simTitle + "</strong><span>" + c.simText + "</span></div>";
+    }
+
+    function showPhase(idx, btn) {
+      var all = btn.parentElement.querySelectorAll(".tbtn");
+      for (var i = 0; i < all.length; i++) all[i].classList.remove("on");
+      btn.classList.add("on");
+      var phases = [
+        { t: "Phase 1 (Weeks 1–5): Archaeological Research & Blender 3D Assets", d: "Reference verification from Site 8, Site 50 & Sungai Batu excavation reports, followed by modular Blender 4.x modeling of candis, furnaces, and jetties." },
+        { t: "Phase 2 (Weeks 6–11): Unity VR Scene & Interaction Integration", d: "Environment assembly in Unity, Point-and-Teleport locomotion, Time-Shift shader mechanics, and Touch Plus grabbing for Iron Ingots, Bloom & Slag." },
+        { t: "Phase 3 (Weeks 12–16): Spatial Audio & Quest 3S Optimization", d: "Bilingual narration, historical ambient audio, frame-rate profiling (72–90 FPS), and Meta Quest 3S APK builds." },
+        { t: "Phase 4 (Weeks 17–20): User Acceptance Testing (UAT) & Thesis", d: "Hands-on VR evaluation sessions with UUM students, 4-section questionnaire analysis, and final FYP report." }
+      ];
+      document.getElementById("pBox").innerHTML =
+        "<h3 style='color:#d4af37;margin-bottom:6px;'>" + phases[idx].t + "</h3><p>" + phases[idx].d + "</p>";
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0f1115; color: #f3f4f6; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
+    .top { position: sticky; top: 0; z-index: 20; background: #13161c; border-bottom: 1px solid rgba(255,255,255,0.1); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.88rem; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #d4af37; flex-shrink: 0; }
+    select { background: #1f242e; color: #d4af37; border: 1px solid rgba(212,175,55,0.5); padding: 7px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; max-width: 210px; }
+    .bar { height: 3px; background: rgba(255,255,255,0.08); }
+    .prog { height: 100%; width: 12.5%; background: linear-gradient(90deg, #d4af37, #2dd4bf); transition: width 0.25s; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 16px 14px 36px; }
+    .page { display: none; background: #171a21; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 24px 20px; box-shadow: 0 14px 36px rgba(0,0,0,0.45); }
+    .tag { display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #d4af37; background: rgba(212,175,55,0.15); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
+    h1 { font-size: clamp(1.45rem, 3.2vw, 2.2rem); line-height: 1.22; margin-bottom: 10px; }
+    h1 span { color: #d4af37; }
+    h2 { font-size: clamp(1.2rem, 2.4vw, 1.65rem); margin-bottom: 8px; }
+    .lead { color: #9ca3af; font-size: 0.92rem; margin-bottom: 16px; }
+    .g2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .card { background: #1f242e; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 14px; }
+    .card h3 { font-size: 0.96rem; margin-bottom: 5px; }
+    .card p { font-size: 0.85rem; color: #9ca3af; }
+    .bdg { display: inline-block; background: rgba(212,175,55,0.16); color: #d4af37; font-weight: 700; font-size: 0.7rem; padding: 2px 8px; border-radius: 5px; margin-bottom: 6px; }
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+    .tabs-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-bottom: 12px; }
+    .tbtn, .cbtn, .ev-btn { background: #1f242e; border: 1px solid rgba(255,255,255,0.1); color: #9ca3af; padding: 9px 9px; border-radius: 10px; font-size: 0.76rem; text-align: left; cursor: pointer; }
+    .tbtn strong, .cbtn strong, .ev-btn strong { display: block; color: #f3f4f6; font-size: 0.8rem; }
+    .tbtn.on, .ev-btn.on { border-color: #d4af37; background: rgba(212,175,55,0.16); color: #d4af37; }
+    .tbtn.on strong, .ev-btn.on strong { color: #d4af37; }
+    .cbtn.on { border-color: #2dd4bf; background: rgba(45,212,191,0.15); color: #2dd4bf; }
+    .cbtn.on strong { color: #2dd4bf; }
+
+    /* Visual Evidence & Zone Cards */
+    .ev-panel, .zone-panel { display: grid; grid-template-columns: 270px 1fr; gap: 14px; align-items: center; background: #1f242e; border: 1px solid rgba(212,175,55,0.35); border-radius: 12px; padding: 14px; }
+    .vis-frame { position: relative; width: 100%; height: 175px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); background: #13161c; display: flex; align-items: center; justify-content: center; }
+    .vis-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
+    .vis-cap { position: absolute; bottom: 0; left: 0; right: 0; z-index: 3; background: linear-gradient(transparent, rgba(0,0,0,0.85)); color: #f3f4f6; font-size: 0.7rem; font-weight: 700; padding: 14px 8px 6px; }
+
+    /* IA Tree Diagram */
+    .ia-diagram { background: #13161c; border: 1px solid rgba(212,175,55,0.25); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .ia-root { display: flex; justify-content: center; margin-bottom: 10px; }
+    .ia-branches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .ia-footer-node { display: flex; justify-content: center; }
+    .ia-node { background: #1f242e; border: 1px solid rgba(255,255,255,0.14); color: #e5e7eb; padding: 9px 12px; border-radius: 10px; font-size: 0.78rem; text-align: center; cursor: pointer; width: 100%; }
+    .ia-node strong { display: block; font-size: 0.82rem; color: #f3f4f6; }
+    .ia-node.on { border-color: #d4af37; background: rgba(212,175,55,0.18); }
+    .ia-node.on strong { color: #d4af37; }
+    .ia-meta { display: grid; gap: 6px; font-size: 0.82rem; color: #d1d5db; background: #171a21; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06); }
+    .ia-meta strong { color: #2dd4bf; }
+
+    /* Dual Touch Plus Controller Visual */
+    .ctrl-wrap { display: grid; grid-template-columns: 310px 1fr; gap: 12px; align-items: stretch; }
+    .pad-box { background: radial-gradient(circle at center, #252932 0%, #13161c 100%); border: 1px solid rgba(45,212,191,0.28); border-radius: 12px; padding: 12px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .pad-spot { cursor: pointer; }
+    .pad-spot.active-spot .hl-ring { stroke: #2dd4bf !important; stroke-width: 2.5 !important; fill: rgba(45, 212, 191, 0.28) !important; }
+    .pad-spot.active-spot .grip-btn { fill: #2dd4bf !important; stroke: #ffffff !important; }
+    .ctrl-grid { display: grid; gap: 7px; margin-bottom: 10px; }
     .c-item { fo
